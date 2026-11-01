@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { ShieldCheck, RedditIcon, DollarSign, Zap, BarChart, Search, Sparkles } from '../components/Icons';
+import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
+import { JsonLd, breadcrumbSchema, CHROME_STORE_URL } from '../lib/jsonld';
 
 /* ─── Animated section wrapper ─────────────────────── */
 function FadeIn({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
@@ -42,7 +44,7 @@ function FeatureDetail({ iconEl, title, tagline, description, bullets, platforms
   return (
     <div style={{
       display: 'grid',
-      gridTemplateColumns: '1fr 1fr',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
       gap: '3rem',
       alignItems: 'center',
       flexDirection: reversed ? 'row-reverse' : 'row',
@@ -119,9 +121,9 @@ function FeatureVisual({ title, accent, iconEl }: { title: string; accent: strin
         </div>
         {[
           { label: 'Verified purchases', val: 62, color: '#22c55e' },
-          { label: 'Unique reviewer profiles', val: 88, color: '#22c55e' },
-          { label: 'Review burst events', val: 23, color: '#ef4444' },
-          { label: 'Generic phrasing', val: 41, color: '#f59e0b' },
+          { label: 'Five-star share', val: 88, color: '#ef4444' },
+          { label: 'Review burst weeks', val: 23, color: '#f59e0b' },
+          { label: 'Short reviews', val: 41, color: '#f59e0b' },
         ].map(({ label, val, color }) => (
           <div key={label} style={{ marginBottom: '0.75rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.3rem' }}>
@@ -282,23 +284,19 @@ function FeatureVisual({ title, accent, iconEl }: { title: string; accent: strin
 /* ─── Comparison table ───────────────────────────────── */
 function ComparisonTable() {
   const features = [
-    'Fake review detection (7 signals)',
+    'Automatic review analysis',
     'Reddit community cross-check',
-    'Price trend tracking',
-    'Sentiment-rating mismatch detection',
-    'Duplicate review detection',
-    'Confidence-adjusted scoring',
-    'Works on 4 platforms',
+    'Works on Etsy',
+    'Shows how it decides',
     'No account required',
-    'Completely free',
-    'Data stays in your browser',
+    'Working in 2026',
   ];
-  const tools = ['ReviewLens', 'Fakespot', 'ReviewMeta', 'Manual research'];
+  const tools = ['ReviewLens', 'Fakespot (closed 2025)', 'ReviewMeta', 'Manual research'];
   const support: Record<string, boolean[]> = {
-    'ReviewLens':      [true, true, true, true, true, true, true, true, true, true],
-    'Fakespot':        [true, false, false, false, false, false, false, true, false, false],
-    'ReviewMeta':      [true, false, false, false, false, false, false, true, true, false],
-    'Manual research': [false, true, false, false, false, false, true, true, true, true],
+    'ReviewLens':             [true, true, true, true, true, true],
+    'Fakespot (closed 2025)': [true, false, false, false, true, false],
+    'ReviewMeta':             [true, false, false, true, true, false],
+    'Manual research':        [false, true, true, true, true, true],
   };
 
   return (
@@ -352,14 +350,14 @@ export default function Features() {
       iconEl: <ShieldCheck size={28} color="#6366f1" />,
       title: 'Review Authenticity Score',
       tagline: 'Core Signal',
-      description: 'Our scoring engine runs 7 independent checks on every product\'s reviews and combines them using compounding penalties - so multiple red flags stack exponentially, not just add up. The result is a 0-100 score with an A-F grade you can understand at a glance.',
+      description: 'ReviewLens runs four review-pattern checks on every listing and subtracts points for each red flag it finds: 25 for a high-risk flag, 15 for medium and 8 for low. The result is a 0 to 100 score and an A to F grade, with every flag listed so you can see why.',
       bullets: [
-        'Verified vs. unverified purchase ratio weighting',
-        'Sentiment-rating mismatch detection (5 stars but negative text = caught)',
-        'Duplicate and near-duplicate review detection via text similarity',
-        'Review text quality analysis beyond simple word count',
-        'Compounding penalties - multiple red flags multiply together',
-        'Confidence indicator for products with few reviews',
+        'Verified vs. unverified purchase ratio (skipped on Etsy, where every reviewer is a buyer)',
+        'Five-star clustering, read from the full star chart when the page shows one',
+        'Review bursts: a week with more than 5x the usual reviews',
+        'Short, generic reviews: more than half under 10 words',
+        'Sample-size guard: fewer than 5 readable reviews gets a warning, not a fake-confident grade',
+        'Every red flag shown with the numbers behind it',
       ],
       platforms: ['Amazon', 'Walmart', 'eBay', 'Etsy'],
       accent: '#6366f1',
@@ -368,14 +366,14 @@ export default function Features() {
       iconEl: <RedditIcon size={28} />,
       title: 'Reddit Community Sentiment',
       tagline: 'Social Signal',
-      description: 'While star ratings can be gamed, Reddit discussions rarely lie. ReviewLens searches across thousands of subreddits to find genuine community opinions - with smart relevance scoring that filters out unrelated posts and time-weighted sentiment that prioritises recent discussions.',
+      description: "Star ratings can be gamed, but a community of strangers is much harder to fake. ReviewLens searches Reddit for the product, scores each post for relevance, drops off-topic communities and passing mentions, and measures whether people talk about it positively or negatively. Reddit counts for 30% of the overall score when there's discussion to find.",
       bullets: [
-        'Multi-subreddit search with word-boundary relevance scoring',
-        '60+ spam subreddits blocked (deal sites, memes, affiliate posts)',
-        'Product ID + brand + noun matching for precision',
-        'Upvote-weighted sentiment - popular posts carry more influence',
-        'Temporal weighting - recent posts matter more than old ones',
-        'Direct links to source Reddit discussions',
+        'Product ID, brand and product-word matching on word boundaries',
+        'Title matches count double; review and shopping communities get a boost',
+        '60+ off-topic communities filtered out (deal posts, memes and more)',
+        'Posts below a minimum relevance score are dropped',
+        'Sentiment weighted by relevance, so clear discussions count most',
+        'Direct links to the threads, sorted by upvotes',
       ],
       platforms: ['Amazon', 'Walmart', 'eBay', 'Etsy'],
       accent: '#f59e0b',
@@ -385,14 +383,13 @@ export default function Features() {
       iconEl: <DollarSign size={28} color="#22c55e" />,
       title: 'Price Trend Tracking',
       tagline: 'Price Signal',
-      description: 'Ever wonder if that "50% off sale" is real? ReviewLens tracks the price every time you visit a product, building a history to expose artificial inflation - a common dark pattern where sellers inflate the "original" price to make discounts look bigger.',
+      description: 'Ever wonder if that "50% off sale" is real? ReviewLens records the price every time you visit a product, building a history that exposes inflated "original" prices used to make discounts look bigger. Price history is shown next to the grade and never changes it.',
       bullets: [
         'Automatic price capture on every page visit',
         'Up to 90 days / 60 data points per product',
         'Visual sparkline chart with min / avg / high stats',
         '7-day trend direction and percentage change',
-        'Multi-currency detection (USD, EUR, GBP, AUD, + 20 more)',
-        'All data stored in your browser - never on our servers',
+        'All price data stored in your browser, never on our servers',
       ],
       platforms: ['Amazon', 'Walmart', 'eBay', 'Etsy'],
       accent: '#22c55e',
@@ -401,13 +398,12 @@ export default function Features() {
       iconEl: <Zap size={28} color="#ef4444" />,
       title: 'Review Burst Detection',
       tagline: 'Timing Signal',
-      description: 'Fake review farms typically operate in bursts - flooding a product with dozens of 5-star reviews within a 24-48 hour window. ReviewLens analyses the temporal distribution of reviews and flags statistically abnormal spikes, with recent bursts weighted more heavily than older ones.',
+      description: 'Review campaigns tend to land all at once. ReviewLens groups a listing\'s dated reviews by week and flags any week with more than five times the usual weekly volume and over 20 reviews. A burst is a high-risk flag.',
       bullets: [
-        'Chronological review velocity charting',
-        'Statistical outlier detection for review clusters',
-        'Severity rating: low / medium / high',
-        'Temporal decay - recent bursts flagged more aggressively',
-        'Multi-window analysis (daily, weekly, monthly)',
+        'Dated reviews grouped by week',
+        'Flags weeks above 5x the weekly average (and over 20 reviews)',
+        'Needs at least 10 dated reviews to judge',
+        'High-risk flag: costs 25 points',
       ],
       platforms: ['Amazon', 'Walmart', 'eBay', 'Etsy'],
       accent: '#ef4444',
@@ -417,26 +413,25 @@ export default function Features() {
       iconEl: <BarChart size={28} color="#8b5cf6" />,
       title: 'Rating Distribution Analysis',
       tagline: 'Pattern Signal',
-      description: 'Real products have a natural bell-curve distribution of ratings. When 85%+ of ratings cluster at 5 stars with almost no 2 or 3 star reviews, that\'s a red flag. ReviewLens detects these unnatural patterns and flags them clearly.',
+      description: 'Real products collect some middling reviews. When more than 80% of ratings are five stars and fewer than 5% are twos and threes, ReviewLens flags it. It reads the store\'s full star chart when one is shown, so the check covers every rating, not just the reviews in the sample.',
       bullets: [
-        'Full 1-5 star distribution visualisation',
-        'Suspicious clustering threshold detection',
-        'Bimodal distribution analysis (love/hate splits)',
-        'Comparison against category averages',
-        'Historical distribution drift detection',
+        'Full 1 to 5 star distribution',
+        'Flags over 80% five-stars with under 5% two- and three-stars',
+        'Uses the store\'s own star chart when available',
+        'Medium-risk flag: costs 15 points',
       ],
       platforms: ['Amazon', 'Walmart', 'eBay', 'Etsy'],
       accent: '#8b5cf6',
     },
   ];
-
   return (
     <main style={{ paddingTop: '5rem' }}>
       <SEO
-        title="Features — How ReviewLens Detects Fake Reviews"
-        description="Seven authenticity signals, Reddit community sentiment, price tracking. Transparent A–F scoring on every product page."
-        canonical="/features"
+        title="Features: How ReviewLens Detects Fake Reviews"
+        description="Four review-pattern checks, a sample-size guard and a Reddit cross-check, combined into a transparent A to F grade on every product page."
+        canonical="/features/"
       />
+      <JsonLd schema={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Features', path: '/features/' }])} />
       {/* Hero */}
       <section style={{ padding: '5rem 1.5rem 4rem', textAlign: 'center', maxWidth: '800px', margin: '0 auto' }}>
         <FadeIn>
@@ -449,13 +444,16 @@ export default function Features() {
             <Sparkles size={14} /> How ReviewLens works
           </div>
           <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 800, lineHeight: 1.15, marginBottom: '1.25rem' }}>
-            Seven signals.{' '}
+            Six checks.{' '}
             <span className="gradient-text">One verdict.</span>
+            <span style={{ display: 'block', fontSize: '0.42em', fontWeight: 700, color: 'var(--text-secondary)', marginTop: '0.9rem', lineHeight: 1.35 }}>
+              How ReviewLens detects fake reviews on Amazon, Walmart, eBay and Etsy
+            </span>
           </h1>
           <p style={{ fontSize: '1.125rem', color: 'var(--text-secondary)', lineHeight: 1.7 }}>
-            ReviewLens runs 7 review checks, cross-references with Reddit community sentiment,
-            and tracks price history - giving you a complete picture sellers don't want you to see.
-            All scoring is transparent, compounding, and confidence-adjusted.
+            ReviewLens runs four review-pattern checks and a sample-size guard, cross-references Reddit,
+            and tracks price history, so you see the picture sellers would rather you didn't. Every rule
+            behind the grade is public on <Link to="/how-it-works/" style={{ color: 'var(--accent)' }}>how ReviewLens scores reviews</Link>.
           </p>
         </FadeIn>
       </section>
@@ -531,7 +529,7 @@ export default function Features() {
               How we compare
             </h2>
             <p style={{ color: 'var(--text-secondary)' }}>
-              ReviewLens is the only free tool that combines 7 review signals, Reddit cross-checking, and price tracking in one place.
+              ReviewLens combines review-pattern checks, a Reddit cross-check and price tracking in one free extension that still works in 2026.
             </p>
           </div>
           <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
@@ -557,10 +555,10 @@ export default function Features() {
               Ready to shop smarter?
             </h2>
             <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>
-              Add ReviewLens to Chrome for free - no account, no data collection, no catch.
+              Add ReviewLens to Chrome for free: no account, no personal data, no catch.
             </p>
             <a
-              href="https://chromewebstore.google.com/detail/reviewlens-fake-review-de/ncneomnblmiefoplgpcpkjijkhpafkei"
+              href={CHROME_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary"

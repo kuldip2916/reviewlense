@@ -7,7 +7,8 @@ const CHROME_STORE_URL = 'https://chromewebstore.google.com/detail/reviewlens-fa
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { pathname } = useLocation();
+  const { pathname: rawPath } = useLocation();
+  const pathname = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -18,11 +19,11 @@ export default function Navbar() {
   useEffect(() => { setMenuOpen(false); }, [pathname]);
 
   const navLinks = [
-    { label: 'Try it',      to: '/analyze' },
-    { label: 'Features',    to: '/features' },
-    { label: 'Blog',        to: '/blog' },
-    { label: 'FAQ',         to: '/faq' },
-    { label: 'Privacy',     to: '/privacy' },
+    { label: 'Try it',      to: '/analyze/' },
+    { label: 'Features',    to: '/features/' },
+    { label: 'Blog',        to: '/blog/' },
+    { label: 'FAQ',         to: '/faq/' },
+    { label: 'Privacy',     to: '/privacy/' },
   ];
 
   return (

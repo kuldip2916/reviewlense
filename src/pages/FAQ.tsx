@@ -121,6 +121,8 @@ export default function FAQ() {
   const [openKey, setOpenKey] = useState<string | null>('general-0');
   const [activeCategory, setActiveCategory] = useState('general');
 
+  // Every answer is plain text so the same list feeds the page and the
+  // FAQPage structured data. Keep claims in line with the extension's code.
   const categories: Record<string, Category> = {
     general: {
       icon: <Lightbulb size={20} />,
@@ -128,27 +130,27 @@ export default function FAQ() {
       items: [
         {
           q: 'What is ReviewLens?',
-          a: 'ReviewLens is a free Chrome extension that analyses product listings on Amazon, Walmart, eBay, and Etsy. It combines review authenticity signals, Reddit community sentiment, and price history to give you an honest, unbiased verdict before you buy.',
+          a: 'ReviewLens is a free Chrome extension that grades product listings on Amazon, Walmart, eBay and Etsy from A to F. It checks the reviews for warning patterns, looks at what Reddit says about the product, and tracks price history, so you can judge a listing before you buy.',
         },
         {
           q: 'Is ReviewLens free?',
-          a: 'Yes - 100% free, forever. There are no premium tiers, no subscriptions, and no hidden charges. The extension is open-source and will remain free.',
+          a: "Yes. There's no subscription and no premium tier. When ReviewLens suggests an Amazon product, deal or price comparison, some of those links are affiliate links, which is how it's funded. They never change a grade.",
         },
         {
           q: 'Do I need to create an account?',
-          a: 'No. ReviewLens requires zero sign-up. Install it, visit a product page, and click the icon. That\'s it.',
+          a: "No. Install it, open a product page and ReviewLens works. There's no sign-up.",
         },
         {
           q: 'Which platforms are supported?',
-          a: (
-            <span>
-              ReviewLens currently works on <strong style={{ color: 'var(--text-primary)' }}>Amazon</strong>, <strong style={{ color: 'var(--text-primary)' }}>Walmart</strong>, <strong style={{ color: 'var(--text-primary)' }}>eBay</strong>, and <strong style={{ color: 'var(--text-primary)' }}>Etsy</strong>. We plan to add more platforms based on user feedback.
-            </span>
-          ),
+          a: 'Amazon (US, UK, Canada, Germany, France, Japan, India and Australia), Walmart (US), eBay (US, UK, Germany, France, Canada, Australia, Italy and Spain) and Etsy. The web checker at reviewlense.com/analyze also grades Walmart, eBay and Etsy links without the extension.',
         },
         {
           q: 'How accurate is the analysis?',
-          a: 'ReviewLens uses five independent signals that correlate strongly with fake-review patterns identified in academic research. No automated tool is perfect - we recommend using the score as one input, not the sole decision factor. For high-value purchases, reading a sample of Reddit discussions directly is always a good idea.',
+          a: "ReviewLens flags patterns that fake-review campaigns tend to leave: review bursts, five-star clustering, unverified buyers and very short reviews, plus what Reddit says. No tool can prove a review is fake, so treat the grade as one input. Every rule is published on our how-it-works page.",
+        },
+        {
+          q: 'Is ReviewLens a Fakespot alternative?',
+          a: 'Yes. Fakespot shut down on July 1, 2025. ReviewLens covers more stores than most replacements, including Etsy, and adds a Reddit check. Our Fakespot alternatives guide compares the options that still work.',
         },
       ],
     },
@@ -158,43 +160,27 @@ export default function FAQ() {
       items: [
         {
           q: 'What does the overall score mean?',
-          a: 'The overall score (0-100) is a weighted combination: 70% from the review authenticity analysis and 30% from Reddit sentiment. It\'s then adjusted for confidence - products with very few reviews get pulled toward 50 (neutral) to avoid misleading results. The score maps to letter grades: A (80+), B (65+), C (50+), D (35+), F (below 35). A lower score means more red flags - it doesn\'t necessarily mean the product is bad, just that its reviews may be unreliable.',
+          a: "The score runs from 0 to 100. With both reviews and Reddit discussion, it's 70% review checks and 30% Reddit sentiment; when only one is available, that one is used alone. 80 or more is an A, 65 to 79 a B, 50 to 64 a C, 35 to 49 a D and below 35 an F. A lower score means more warning signs, not necessarily a bad product.",
         },
         {
-          q: 'What signals are used for the authenticity score?',
-          a: (
-            <span>
-              Seven signals contribute to the authenticity score:
-              <br /><br />
-              <strong style={{ color: 'var(--text-primary)' }}>1. Verified purchase ratio</strong> - What % of reviews are from verified buyers.<br />
-              <strong style={{ color: 'var(--text-primary)' }}>2. Review burst detection</strong> - Abnormal spikes in review volume over time.<br />
-              <strong style={{ color: 'var(--text-primary)' }}>3. Rating clustering</strong> - Unnatural concentration at 5-stars with few mid-range ratings.<br />
-              <strong style={{ color: 'var(--text-primary)' }}>4. Text quality analysis</strong> - Detects generic, AI-generated, or low-quality review language (beyond just word count).<br />
-              <strong style={{ color: 'var(--text-primary)' }}>5. Sentiment-rating mismatch</strong> - Catches reviews where the star rating contradicts the text (e.g. 5 stars but says "terrible product").<br />
-              <strong style={{ color: 'var(--text-primary)' }}>6. Duplicate detection</strong> - Finds near-identical copy-pasted reviews from fake review farms.<br />
-              <strong style={{ color: 'var(--text-primary)' }}>7. Temporal decay</strong> - Recent red flags are weighted more heavily than old ones.
-            </span>
-          ),
+          q: 'What checks go into the review score?',
+          a: 'Four checks. Review bursts: a week with more than five times the usual reviews. Five-star clustering: more than 80% five-star ratings with under 5% twos and threes. Unverified buyers: more than 40% of reviews without a verified purchase (skipped on Etsy, where every reviewer is a buyer). Short reviews: more than half under 10 words. Each listing starts at 100, and each red flag subtracts 25, 15 or 8 points depending on how serious it is.',
         },
         {
-          q: 'How do the penalties compound?',
-          a: 'Unlike simple additive scoring (e.g. "minus 15 points per flag"), ReviewLens uses multiplicative compounding. Each red flag multiplies the score by a penalty factor (e.g. ×0.65 for high severity, ×0.80 for medium). This means a single flag barely affects the score, but multiple flags stacking together cause a much sharper drop - which accurately reflects how real fake-review schemes involve multiple correlated signals.',
+          q: 'What happens when a product has very few reviews?',
+          a: "If ReviewLens can read fewer than 5 reviews, it holds the review half of the score at a neutral 50 and warns you that the sample is too small. If there are no readable reviews and no Reddit discussion, you get no grade instead of a guess.",
         },
         {
-          q: 'What is the "confidence" indicator?',
-          a: 'Products with very few reviews (under 10) show a "low confidence" badge. This means the score is less reliable because there\'s not enough data. In this case, the score is pulled 20% toward 50 (neutral) to avoid misleading you. Products with 10-50 reviews get a small 5% adjustment, and products with 50+ reviews are shown at full confidence with no adjustment.',
+          q: 'How does the Reddit check work?',
+          a: 'ReviewLens searches Reddit for the product and scores each post for relevance: a product ID match adds 12, a brand mention adds 5, product words in a title count double, and review and shopping communities get a bonus. More than 60 off-topic communities are filtered out and weakly related posts are dropped. The Reddit score is the balance of positive and negative language, with the most relevant posts counting most.',
         },
         {
-          q: 'How does Reddit sentiment work?',
-          a: 'ReviewLens searches Reddit for posts that genuinely discuss the product using a multi-pass relevance scoring system: product ID matches score highest (+12), brand mentions score next (+5), and product nouns use word-boundary matching for precision. Over 60 spam subreddits are blocked, and product-review subreddits get a +3 bonus. Sentiment is time-weighted - recent posts matter more than old ones - and upvote-weighted so popular opinions carry more influence.',
-        },
-        {
-          q: 'Why is the Reddit score sometimes 50 even for good products?',
-          a: 'A score of 50 means ReviewLens found no Reddit discussions for this product. This is neutral - not positive or negative. It\'s common for niche or lesser-known products. When no posts are found, we default to a neutral 50 so the Reddit component doesn\'t unfairly penalise the overall score.',
+          q: 'Why is there no Reddit score for some products?',
+          a: "Plenty of products, especially niche ones, are never discussed on Reddit. When there's no relevant discussion, ReviewLens leaves Reddit out of the grade entirely rather than filling in a neutral number, and the grade comes from the reviews alone.",
         },
         {
           q: 'What does "insufficient data" mean on the price chart?',
-          a: 'The price tracking feature works by recording the price each time you visit a product page. "Insufficient data" means this is the first (or second) time you\'ve visited - there isn\'t enough history yet to calculate a trend. Visit the same product a few days later and a trend will appear.',
+          a: "Price tracking records the price each time you visit a product page. \"Insufficient data\" means this is your first or second visit, so there isn't enough history for a trend yet. Visit the same product a few days later and a trend will appear.",
         },
       ],
     },
@@ -204,37 +190,27 @@ export default function FAQ() {
       items: [
         {
           q: 'What data does ReviewLens collect?',
-          a: 'ReviewLens collects no personal data. The only data stored is price history and cached analysis results - this is kept entirely inside your browser\'s own storage area (chrome.storage.local), managed and protected by Chrome itself. It\'s not saved as files on your hard drive, and it\'s never sent to any server operated by us.',
+          a: 'No personal data: no name, email, account or browsing history. Price history and cached results stay in your browser. ReviewLens also sends anonymous usage counts, such as which store a check ran on and the grade it got, with no product IDs, page addresses or prices. You can switch these counts off in the extension popup. The privacy policy lists everything.',
         },
         {
           q: 'Do you sell or share my data?',
-          a: 'No. We don\'t collect personal data, so there\'s nothing to sell or share. ReviewLens has no backend servers that receive browsing data.',
+          a: "No. ReviewLens doesn't collect personal data, and the anonymous usage counts are only used, in aggregate, to improve the extension.",
         },
         {
           q: 'What network requests does the extension make?',
-          a: (
-            <span>
-              ReviewLens makes requests to:
-              <br /><br />
-              • <strong style={{ color: 'var(--text-primary)' }}>Amazon\'s unofficial reviews API</strong> - to fetch review data<br />
-              • <strong style={{ color: 'var(--text-primary)' }}>Reddit\'s public search API</strong> - to find product discussions<br />
-              • <strong style={{ color: 'var(--text-primary)' }}>Walmart, eBay, Etsy</strong> - platform-specific review endpoints<br />
-              <br />
-              No requests are made to ReviewLens servers. All processing happens locally in your browser.
-            </span>
-          ),
+          a: "To the store you're on (Amazon, Walmart, eBay or Etsy) to read reviews; to Reddit, directly or through our Reddit search proxy, with the product's search terms; and to our anonymous usage counter unless you've switched it off. The web checker on reviewlense.com sends the link you paste to our analyzer so it can fetch that product's reviews.",
         },
         {
           q: 'Where exactly is my data stored?',
-          a: 'All data is stored in chrome.storage.local - a secure storage area built into Chrome itself, tied to the extension. It\'s not stored as files on your computer\'s hard drive or in a database. Think of it like the extension\'s private memory that only Chrome can access. When you uninstall the extension, this data is automatically deleted.',
+          a: "Price history and cached results are stored in chrome.storage.local, a storage area built into Chrome and tied to the extension. It isn't a file on your hard drive, and it's deleted when you uninstall the extension.",
         },
         {
           q: 'Can I delete stored price history?',
-          a: 'Yes. Open Chrome DevTools on any page → Application → Storage → Local Storage → chrome-extension://... and you can view and delete any stored price data. Alternatively, uninstalling and reinstalling the extension clears everything. We\'re working on adding a built-in clear button in a future update.',
+          a: 'Yes. Uninstalling ReviewLens deletes all of its price history and cached results. A built-in clear button is on our list.',
         },
         {
-          q: 'Why does the extension need access to Amazon/Walmart/eBay/Etsy?',
-          a: 'The extension needs host permissions to inject the ReviewLens button into product pages and to read the current page price and product ID. It does not read, collect, or transmit any other page content.',
+          q: 'Why does the extension need access to Amazon, Walmart, eBay, Etsy and Reddit?',
+          a: "It needs to run on product pages to read reviews and the displayed price and to show its grade, and it needs Reddit to search for discussions. It doesn't collect any other page content.",
         },
       ],
     },
@@ -243,24 +219,28 @@ export default function FAQ() {
       label: 'Technical',
       items: [
         {
-          q: 'Why does analysis sometimes take 10-15 seconds?',
-          a: 'ReviewLens runs several analyses in parallel: review fetching and scoring, Reddit search across multiple queries, and price tracking. The Reddit search is typically the slowest step, as it queries multiple Reddit API endpoints. Results are cached for 24 hours so repeat visits are instant.',
+          q: 'Why does analysis sometimes take 10 to 15 seconds?',
+          a: 'ReviewLens fetches reviews, searches Reddit and tracks the price in parallel, and the Reddit search is usually the slowest part. Results are cached for 24 hours, so repeat visits are instant.',
         },
         {
           q: 'Why does the popup show "Loading..." but never finish?',
-          a: 'This can happen if the extension\'s background service worker has gone inactive (Chrome suspends them after ~30 seconds). Try closing and reopening the popup. If it persists, go to chrome://extensions, find ReviewLens, click the reload button (↺), and try again.',
+          a: "Chrome sometimes suspends an extension's background worker. Close and reopen the popup. If it persists, go to chrome://extensions, find ReviewLens, click the reload button and try again.",
         },
         {
           q: 'Does it work in Incognito mode?',
-          a: 'Not by default - Chrome extensions are disabled in Incognito unless you explicitly allow it. Go to chrome://extensions → ReviewLens → Details → toggle "Allow in Incognito" on.',
+          a: 'Not by default, because Chrome disables extensions in Incognito unless you allow it. Go to chrome://extensions, open ReviewLens, choose Details and turn on "Allow in Incognito".',
+        },
+        {
+          q: 'Does it work on my phone?',
+          a: "Chrome extensions don't run in mobile shopping apps. On a phone, paste a Walmart, eBay or Etsy product link into reviewlense.com/analyze for a grade.",
         },
         {
           q: 'The price is showing wrong. How does price extraction work?',
-          a: 'ReviewLens runs a small script inside the product page\'s DOM to extract the displayed price. If the page uses an unusual layout or lazy-loads pricing, the script may not find it. In that case, no price is recorded for that visit - the chart will simply have one less data point.',
+          a: "ReviewLens reads the price shown on the product page. If the page uses an unusual layout or loads the price late, it may not find it, and no price is recorded for that visit.",
         },
         {
           q: 'Is the source code available?',
-          a: 'Yes! ReviewLens is open-source. You can review the code, report issues, or contribute on GitHub. We believe in full transparency - especially for a tool that touches your shopping data.',
+          a: "Not publicly at the moment. Every rule behind the grade is published on our how-it-works page, and the privacy policy lists every request the extension makes.",
         },
       ],
     },
@@ -271,110 +251,17 @@ export default function FAQ() {
     setOpenKey(prev => prev === key ? null : key);
   };
 
-  // Plain-text Q&A pairs for FAQPage JSON-LD schema. Duplicates the visible
-  // FAQ data above intentionally — the UI uses rich JSX answers, the schema
-  // needs flat strings for Google to parse rich-snippet content.
-  const faqSchemaItems: { question: string; answer: string }[] = [
-    {
-      question: 'What is ReviewLens?',
-      answer: 'ReviewLens is a free Chrome extension that analyses product listings on Amazon, Walmart, eBay, and Etsy. It combines review authenticity signals, Reddit community sentiment, and price history to give you an honest, unbiased verdict before you buy.',
-    },
-    {
-      question: 'Is ReviewLens free?',
-      answer: 'Yes - 100% free, forever. There are no premium tiers, no subscriptions, and no hidden charges. The extension is open-source and will remain free.',
-    },
-    {
-      question: 'Do I need to create an account?',
-      answer: "No. ReviewLens requires zero sign-up. Install it, visit a product page, and click the icon. That's it.",
-    },
-    {
-      question: 'Which platforms are supported?',
-      answer: 'ReviewLens currently works on Amazon, Walmart, eBay, and Etsy. We plan to add more platforms based on user feedback.',
-    },
-    {
-      question: 'How accurate is the analysis?',
-      answer: 'ReviewLens uses five independent signals that correlate strongly with fake-review patterns identified in academic research. No automated tool is perfect - we recommend using the score as one input, not the sole decision factor. For high-value purchases, reading a sample of Reddit discussions directly is always a good idea.',
-    },
-    {
-      question: 'What does the overall score mean?',
-      answer: "The overall score (0-100) is a weighted combination: 70% from the review authenticity analysis and 30% from Reddit sentiment. It's then adjusted for confidence - products with very few reviews get pulled toward 50 (neutral) to avoid misleading results. The score maps to letter grades: A (80+), B (65+), C (50+), D (35+), F (below 35). A lower score means more red flags - it doesn't necessarily mean the product is bad, just that its reviews may be unreliable.",
-    },
-    {
-      question: 'What signals are used for the authenticity score?',
-      answer: 'Seven signals contribute to the authenticity score: 1. Verified purchase ratio - what percentage of reviews are from verified buyers. 2. Review burst detection - abnormal spikes in review volume over time. 3. Rating clustering - unnatural concentration at 5-stars with few mid-range ratings. 4. Text quality analysis - detects generic, AI-generated, or low-quality review language (beyond just word count). 5. Sentiment-rating mismatch - catches reviews where the star rating contradicts the text (e.g. 5 stars but says "terrible product"). 6. Duplicate detection - finds near-identical copy-pasted reviews from fake review farms. 7. Temporal decay - recent red flags are weighted more heavily than old ones.',
-    },
-    {
-      question: 'How do the penalties compound?',
-      answer: 'Unlike simple additive scoring (e.g. "minus 15 points per flag"), ReviewLens uses multiplicative compounding. Each red flag multiplies the score by a penalty factor (e.g. x0.65 for high severity, x0.80 for medium). This means a single flag barely affects the score, but multiple flags stacking together cause a much sharper drop - which accurately reflects how real fake-review schemes involve multiple correlated signals.',
-    },
-    {
-      question: 'What is the "confidence" indicator?',
-      answer: "Products with very few reviews (under 10) show a \"low confidence\" badge. This means the score is less reliable because there's not enough data. In this case, the score is pulled 20% toward 50 (neutral) to avoid misleading you. Products with 10-50 reviews get a small 5% adjustment, and products with 50+ reviews are shown at full confidence with no adjustment.",
-    },
-    {
-      question: 'How does Reddit sentiment work?',
-      answer: 'ReviewLens searches Reddit for posts that genuinely discuss the product using a multi-pass relevance scoring system: product ID matches score highest (+12), brand mentions score next (+5), and product nouns use word-boundary matching for precision. Over 60 spam subreddits are blocked, and product-review subreddits get a +3 bonus. Sentiment is time-weighted - recent posts matter more than old ones - and upvote-weighted so popular opinions carry more influence.',
-    },
-    {
-      question: 'Why is the Reddit score sometimes 50 even for good products?',
-      answer: "A score of 50 means ReviewLens found no Reddit discussions for this product. This is neutral - not positive or negative. It's common for niche or lesser-known products. When no posts are found, we default to a neutral 50 so the Reddit component doesn't unfairly penalise the overall score.",
-    },
-    {
-      question: 'What does "insufficient data" mean on the price chart?',
-      answer: "The price tracking feature works by recording the price each time you visit a product page. \"Insufficient data\" means this is the first (or second) time you've visited - there isn't enough history yet to calculate a trend. Visit the same product a few days later and a trend will appear.",
-    },
-    {
-      question: 'What data does ReviewLens collect?',
-      answer: "ReviewLens collects no personal data. The only data stored is price history and cached analysis results - this is kept entirely inside your browser's own storage area (chrome.storage.local), managed and protected by Chrome itself. It's not saved as files on your hard drive, and it's never sent to any server operated by us.",
-    },
-    {
-      question: 'Do you sell or share my data?',
-      answer: "No. We don't collect personal data, so there's nothing to sell or share. ReviewLens has no backend servers that receive browsing data.",
-    },
-    {
-      question: 'What network requests does the extension make?',
-      answer: "ReviewLens makes requests to: Amazon's unofficial reviews API to fetch review data; Reddit's public search API to find product discussions; and Walmart, eBay, and Etsy platform-specific review endpoints. No requests are made to ReviewLens servers. All processing happens locally in your browser.",
-    },
-    {
-      question: 'Where exactly is my data stored?',
-      answer: "All data is stored in chrome.storage.local - a secure storage area built into Chrome itself, tied to the extension. It's not stored as files on your computer's hard drive or in a database. Think of it like the extension's private memory that only Chrome can access. When you uninstall the extension, this data is automatically deleted.",
-    },
-    {
-      question: 'Can I delete stored price history?',
-      answer: "Yes. Open Chrome DevTools on any page, then go to Application > Storage > Local Storage > chrome-extension://... and you can view and delete any stored price data. Alternatively, uninstalling and reinstalling the extension clears everything. We're working on adding a built-in clear button in a future update.",
-    },
-    {
-      question: 'Why does the extension need access to Amazon/Walmart/eBay/Etsy?',
-      answer: 'The extension needs host permissions to inject the ReviewLens button into product pages and to read the current page price and product ID. It does not read, collect, or transmit any other page content.',
-    },
-    {
-      question: 'Why does analysis sometimes take 10-15 seconds?',
-      answer: 'ReviewLens runs several analyses in parallel: review fetching and scoring, Reddit search across multiple queries, and price tracking. The Reddit search is typically the slowest step, as it queries multiple Reddit API endpoints. Results are cached for 24 hours so repeat visits are instant.',
-    },
-    {
-      question: 'Why does the popup show "Loading..." but never finish?',
-      answer: "This can happen if the extension's background service worker has gone inactive (Chrome suspends them after ~30 seconds). Try closing and reopening the popup. If it persists, go to chrome://extensions, find ReviewLens, click the reload button, and try again.",
-    },
-    {
-      question: 'Does it work in Incognito mode?',
-      answer: 'Not by default - Chrome extensions are disabled in Incognito unless you explicitly allow it. Go to chrome://extensions, then ReviewLens, then Details, and toggle "Allow in Incognito" on.',
-    },
-    {
-      question: 'The price is showing wrong. How does price extraction work?',
-      answer: "ReviewLens runs a small script inside the product page's DOM to extract the displayed price. If the page uses an unusual layout or lazy-loads pricing, the script may not find it. In that case, no price is recorded for that visit - the chart will simply have one less data point.",
-    },
-    {
-      question: 'Is the source code available?',
-      answer: 'Yes! ReviewLens is open-source. You can review the code, report issues, or contribute on GitHub. We believe in full transparency - especially for a tool that touches your shopping data.',
-    },
-  ];
+  // FAQPage structured data comes from the same answers shown on the page.
+  const faqSchemaItems = Object.values(categories).flatMap((c) =>
+    c.items.map((it) => ({ question: it.q, answer: String(it.a) })),
+  );
 
   return (
     <main style={{ paddingTop: '5rem' }}>
       <SEO
-        title="FAQ — ReviewLens Fake Review Detector"
-        description="Common questions about ReviewLens: how the score works, what data we collect, supported platforms, Fakespot comparison."
-        canonical="/faq"
+        title="ReviewLens FAQ: Scores, Supported Stores and Privacy"
+        description="How ReviewLens grades reviews, which Amazon, Walmart, eBay and Etsy stores it supports, what data it sends, and how it compares to Fakespot."
+        canonical="/faq/"
       />
       <JsonLd schema={faqPageSchema(faqSchemaItems)} />
       {/* Hero */}
@@ -399,10 +286,10 @@ export default function FAQ() {
 
       {/* Content */}
       <section style={{ padding: '2rem 1.5rem 6rem', maxWidth: '900px', margin: '0 auto' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '200px 1fr', gap: '3rem', alignItems: 'start' }}>
+        <div className="faq-layout">
           {/* Sidebar nav */}
           <FadeIn>
-            <div style={{ position: 'sticky', top: '6rem' }}>
+            <div className="faq-nav">
               <div style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.75rem', fontWeight: 600 }}>
                 Categories
               </div>

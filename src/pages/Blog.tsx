@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from '../components/Icons';
 import SEO from '../components/SEO';
+import { GUIDES } from '../content/guides';
+import { POSTS } from '../content/posts';
+import { humanDate } from './ArticlePage';
 
 interface BlogPost {
-  slug: string;
+  path: string;
   title: string;
   date: string;
   readTime: string;
@@ -11,35 +14,17 @@ interface BlogPost {
   category: string;
 }
 
-const blogPosts: BlogPost[] = [
-  {
-    slug: 'how-to-spot-fake-amazon-reviews-2026',
-    title: 'How to Spot Fake Amazon Reviews in 2026',
-    date: 'April 1, 2026',
-    readTime: '6 min read',
-    excerpt:
-      'Fake reviews on Amazon have gotten smarter. Here are the patterns to watch for - and what tools can help you see through them.',
-    category: 'Guide',
-  },
-  {
-    slug: 'best-fakespot-alternatives-2026',
-    title: 'Best Fakespot Alternatives in 2026 (Free & Paid)',
-    date: 'March 28, 2026',
-    readTime: '5 min read',
-    excerpt:
-      "Fakespot shut down in July 2025. Here's what actually works now for checking if product reviews are real.",
-    category: 'Roundup',
-  },
-  {
-    slug: 'are-online-reviews-fake',
-    title: 'Are Online Reviews Fake? How to Tell in Seconds',
-    date: 'March 25, 2026',
-    readTime: '4 min read',
-    excerpt:
-      "Nearly 40% of online reviews are estimated to be fake. Here's how to protect yourself before you buy.",
-    category: 'Guide',
-  },
-];
+// Guides and posts share one source (src/content), newest first.
+const blogPosts: BlogPost[] = [...GUIDES, ...POSTS]
+  .sort((a, b) => b.updated.localeCompare(a.updated) || b.published.localeCompare(a.published))
+  .map((a) => ({
+    path: a.path,
+    title: a.title,
+    date: humanDate(a.updated),
+    readTime: a.readTime,
+    excerpt: a.description,
+    category: a.kicker,
+  }));
 
 export default function Blog() {
   const getCategoryColor = (category: string) => {
@@ -47,8 +32,10 @@ export default function Blog() {
       case 'Guide':
         return { bg: 'rgba(99, 102, 241, 0.15)', text: '#a5b4fc' };
       case 'Roundup':
+      case 'Comparison':
         return { bg: 'rgba(34, 197, 94, 0.15)', text: '#86efac' };
       case 'Tutorial':
+      case 'Data':
         return { bg: 'rgba(249, 115, 22, 0.15)', text: '#fdba74' };
       default:
         return { bg: 'rgba(148, 163, 184, 0.15)', text: '#cbd5e1' };
@@ -67,9 +54,9 @@ export default function Blog() {
       }}
     >
       <SEO
-        title="Blog — Fake Reviews, Detection, and Honest Shopping"
-        description="Articles on spotting fake Amazon reviews, Fakespot alternatives, and how online review fraud works."
-        canonical="/blog"
+        title="Fake Review Guides, Tools and Data | ReviewLens"
+        description="Guides to spotting fake reviews on Amazon, Walmart, eBay and Etsy, Fakespot alternatives, and original data from 63,533 product checks."
+        canonical="/blog/"
       />
       {/* Hero Section */}
       <section
@@ -94,7 +81,7 @@ export default function Blog() {
               WebkitTextFillColor: 'transparent',
             }}
           >
-            Blog
+            Fake review guides and research
           </h1>
           <p
             style={{
@@ -105,7 +92,7 @@ export default function Blog() {
               lineHeight: 1.6,
             }}
           >
-            Tips, guides, and insights on spotting fake reviews and shopping smarter.
+            How to check reviews on Amazon, Walmart, eBay and Etsy, which tools still work after Fakespot, and what our own data shows.
           </p>
         </div>
       </section>
@@ -130,8 +117,8 @@ export default function Blog() {
             const categoryColor = getCategoryColor(post.category);
             return (
               <Link
-                key={post.slug}
-                to={`/blog/${post.slug}`}
+                key={post.path}
+                to={post.path}
                 style={{
                   textDecoration: 'none',
                   color: 'inherit',

@@ -99,9 +99,9 @@ export default function Welcome() {
   return (
     <main style={{ paddingTop: '5rem', minHeight: '80vh' }}>
       <SEO
-        title="Welcome to ReviewLens — Get Started in 60 Seconds"
+        title="Welcome to ReviewLens: Get Started in 60 Seconds"
         description="You just installed ReviewLens. Here's how to use it on Amazon, Walmart, eBay, and Etsy."
-        canonical="/welcome"
+        noindex
       />
       {/* Hero */}
       <section
@@ -371,7 +371,7 @@ export default function Welcome() {
           </div>
           <div style={{ textAlign: 'center', marginTop: '1.75rem' }}>
             <Link
-              to="/features"
+              to="/features/"
               style={{
                 color: 'var(--accent)',
                 fontSize: 14,
@@ -455,14 +455,14 @@ export default function Welcome() {
       >
         <span>Questions?</span>{' '}
         <Link
-          to="/faq"
+          to="/faq/"
           style={{ color: 'var(--sub)', textDecoration: 'underline' }}
         >
           See the FAQ
         </Link>
         <span style={{ margin: '0 10px' }}>·</span>
         <Link
-          to="/privacy"
+          to="/privacy/"
           style={{ color: 'var(--sub)', textDecoration: 'underline' }}
         >
           Privacy policy

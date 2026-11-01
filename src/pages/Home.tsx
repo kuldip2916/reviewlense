@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { ShieldCheck, Search, Globe, TrendingUp, Star, CheckCircle, BarChart, AlertTriangle, Zap, DollarSign, Type, Copy, MessageCircle, Lock, Target, ArrowUpCircle, Clock, Filter, Lightbulb, Frown, Hourglass, RedditIcon, Eye, Scale } from '../components/Icons';
 import SEO from '../components/SEO';
-import { JsonLd, softwareApplicationSchema } from '../lib/jsonld';
+import { Link } from 'react-router-dom';
+import { JsonLd, softwareApplicationSchema, organizationSchema, websiteSchema, CHROME_STORE_URL, STORE_RATING } from '../lib/jsonld';
 
 /* ── Animated Score Ring ──────────────────────────────────── */
 function ScoreRing({ score, size = 110, animate = false }: { score: number; size?: number; animate?: boolean }) {
@@ -192,7 +193,7 @@ function ExtensionMockup({ score, flags, platform, price, reddit }: MockupProps)
                     fontSize: 9, color: '#818cf8', fontWeight: 600,
                     background: 'rgba(99,102,241,0.12)', border: '1px solid rgba(99,102,241,0.25)',
                     borderRadius: 20, padding: '1px 7px',
-                  }}>r/{sub}</span>
+                  }}>r/{sub.replace(/^r\//, '')}</span>
                 ))}
               </div>
             )}
@@ -207,7 +208,7 @@ function ExtensionMockup({ score, flags, platform, price, reddit }: MockupProps)
                   borderBottom: i < Math.min(reddit.posts.length, 3) - 1 ? '1px solid #1a2535' : undefined,
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginBottom: 2 }}>
-                    <span style={{ fontSize: 9, color: '#818cf8', fontWeight: 600 }}>r/{post.subreddit}</span>
+                    <span style={{ fontSize: 9, color: '#818cf8', fontWeight: 600 }}>r/{post.subreddit.replace(/^r\//, '')}</span>
                     <span style={{ fontSize: 8, color: pColor, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>{post.sentiment}</span>
                     {post.score > 0 && (
                       <span style={{ fontSize: 8, color: '#475569', marginLeft: 'auto' }}>↑{post.score}</span>
@@ -497,7 +498,7 @@ function RedditSection() {
       <div style={{ maxWidth: 1100, margin: '0 auto' }}>
 
         {/* Section header */}
-        <div ref={headerRef} style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 40, alignItems: 'flex-end', marginBottom: 56, flexWrap: 'wrap' }}>
+        <div ref={headerRef} style={{ display: 'flex', justifyContent: 'space-between', gap: 40, alignItems: 'flex-end', marginBottom: 56, flexWrap: 'wrap' }}>
           <div>
             <div className="section-tag" style={{ display: 'inline-block', marginBottom: 16 }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -559,7 +560,7 @@ function RedditSection() {
         </div>
 
         {/* Reddit cards grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))', gap: 16, marginBottom: 40 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))', gap: 16, marginBottom: 40 }}>
           {redditResults.map((post, i) => (
             <RedditCard key={i} post={post} delay={i * 80} />
           ))}
@@ -687,8 +688,8 @@ export default function Home() {
   return (
     <main>
       <SEO
-        title="ReviewLens — Fake Review Detector for Amazon, Walmart, eBay & Etsy"
-        description="Free Chrome extension that detects fake reviews using AI signals plus Reddit cross-referencing. Works on Amazon, Walmart, eBay, and Etsy."
+        title="ReviewLens: Free Fake Review Checker (Amazon, eBay, Etsy)"
+        description="Free fake review checker for Amazon, Walmart, eBay and Etsy. ReviewLens grades every listing A to F from review patterns and real Reddit discussions."
         canonical="/"
       />
       {/* ══ HERO ══════════════════════════════════════════════ */}
@@ -721,6 +722,9 @@ export default function Home() {
               }}>
                 Don't get fooled<br />
                 by <span className="gradient-text">fake reviews</span>
+                <span style={{ display: 'block', fontSize: '0.34em', fontWeight: 700, letterSpacing: '-0.01em', color: '#94a3b8', marginTop: 18, lineHeight: 1.35 }}>
+                  The free fake review checker for Amazon, Walmart, eBay and Etsy
+                </span>
               </h1>
 
               <p style={{ fontSize: 18, color: '#64748b', lineHeight: 1.75, marginBottom: 36, maxWidth: 480 }}>
@@ -728,7 +732,7 @@ export default function Home() {
               </p>
 
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                <a href="https://chromewebstore.google.com/detail/reviewlens-fake-review-de/ncneomnblmiefoplgpcpkjijkhpafkei" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ fontSize: 15 }}>
+                <a href={CHROME_STORE_URL} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ fontSize: 15 }}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
                   </svg>
@@ -741,12 +745,18 @@ export default function Home() {
 
               {/* Trust line */}
               <div style={{ display: 'flex', gap: 20, marginTop: 32, flexWrap: 'wrap' }}>
-                {['No account needed', 'No data collected', '100% free'].map(t => (
+                {['No account needed', 'No personal data collected', '100% free'].map(t => (
                   <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: '#4b5563' }}>
                     <span style={{ color: '#22c55e', fontWeight: 700 }}>✓</span> {t}
                   </div>
                 ))}
               </div>
+              <a href={CHROME_STORE_URL} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginTop: 16, fontSize: 13, color: '#94a3b8', textDecoration: 'none' }}>
+                <span aria-hidden="true" style={{ color: '#f59e0b', letterSpacing: 1 }}>
+                  {'★'.repeat(Math.round(STORE_RATING.value))}{'☆'.repeat(5 - Math.round(STORE_RATING.value))}
+                </span>
+                Rated {STORE_RATING.value.toFixed(1)} on the Chrome Web Store ({STORE_RATING.count} ratings)
+              </a>
             </div>
 
             {/* Right: interactive demo */}
@@ -791,7 +801,7 @@ export default function Home() {
         }}>
           {[
             { val: '4',     label: 'Platforms Supported' },
-            { val: '7',     label: 'Detection Signals' },
+            { val: '6',     label: 'Checks per Product' },
             { val: 'Live',  label: 'Reddit Sentiment' },
             { val: '100%',  label: 'Free Forever' },
           ].map(s => (
@@ -818,7 +828,7 @@ export default function Home() {
             <Step n={1} iconEl={<Globe size={24} />} title="Navigate to any product"
               desc="Browse Amazon, Walmart, eBay, or Etsy as you normally would. ReviewLens detects product pages automatically." />
             <Step n={2} iconEl={<Search size={24} />} title="Click the extension icon"
-              desc="Hit Analyze and ReviewLens fetches review data, checks Reddit for real discussion, and runs 5 AI-powered detection signals." />
+              desc="Hit Analyze and ReviewLens fetches review data, checks Reddit for real discussion, and runs its review-pattern checks." />
             <Step n={3} iconEl={<BarChart size={24} />} title="See your trust score"
               desc="Get a clear A-F grade with a detailed breakdown of every red flag found - and a price trend history as you revisit over time." />
           </div>
@@ -830,44 +840,39 @@ export default function Home() {
         <div style={{ maxWidth: 1200, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 56 }}>
             <div className="section-tag">Detection Engine</div>
-            <h2 className="section-title">Seven signals.<br /><span className="gradient-text">One verdict.</span></h2>
+            <h2 className="section-title">Six checks.<br /><span className="gradient-text">One verdict.</span></h2>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 20 }}>
             <FeatureCard
-              iconEl={<TrendingUp size={24} />} color="#ef4444" tag="Signal 1"
+              iconEl={<TrendingUp size={24} />} color="#ef4444" tag="Check 1"
               title="Review Burst Detection"
-              desc="Spots unnatural spikes in review volume - a classic sign of sellers buying fake reviews in bulk overnight."
+              desc="Flags weeks where reviews spike to more than five times the usual rate, a classic sign of a bought review campaign."
             />
             <FeatureCard
-              iconEl={<Star size={24} />} color="#f59e0b" tag="Signal 2"
-              title="Rating Clustering Analysis"
-              desc="Flags products where 90%+ of ratings are 5-stars with almost no 2-3 star reviews - an impossible natural distribution."
+              iconEl={<Star size={24} />} color="#f59e0b" tag="Check 2"
+              title="Rating Clustering"
+              desc="Flags products where more than 80% of ratings are 5 stars and almost none are 2 or 3 stars, a spread real buyers rarely produce."
             />
             <FeatureCard
-              iconEl={<CheckCircle size={24} />} color="#22c55e" tag="Signal 3"
+              iconEl={<CheckCircle size={24} />} color="#22c55e" tag="Check 3"
               title="Verified Purchase Ratio"
-              desc="Calculates what proportion of reviews actually came from verified buyers - unverified reviews carry almost no trust weight."
+              desc="Measures how many reviews come from verified buyers. When more than 40% are unverified, the grade drops."
             />
             <FeatureCard
-              iconEl={<Type size={24} />} color="#6366f1" tag="Signal 4"
-              title="Text Quality Analysis"
-              desc="Goes beyond word count - detects generic phrasing, excessive caps, low specificity, and AI-generated language patterns in reviews."
+              iconEl={<Type size={24} />} color="#6366f1" tag="Check 4"
+              title="Short, Generic Reviews"
+              desc="Flags listings where most reviews are under 10 words: cheap to fake, and they tell you nothing about the product."
             />
             <FeatureCard
-              iconEl={<Frown size={24} />} color="#ec4899" tag="Signal 5"
-              title="Sentiment-Rating Mismatch"
-              desc="5 stars but says 'terrible product'? ReviewLens catches reviews where the star rating contradicts the actual text."
+              iconEl={<Hourglass size={24} />} color="#ec4899" tag="Check 5"
+              title="Sample-Size Check"
+              desc="Fewer than 5 readable reviews? ReviewLens tells you the sample is too small instead of inventing a confident grade."
             />
             <FeatureCard
-              iconEl={<Copy size={24} />} color="#8b5cf6" tag="Signal 6"
-              title="Duplicate Review Detection"
-              desc="Finds near-identical copy-pasted reviews using text similarity - a hallmark of fake review farms."
-            />
-            <FeatureCard
-              iconEl={<RedditIcon size={24} />} color="#f97316" tag="Signal 7"
-              title="Reddit Community Sentiment"
-              desc="Searches Reddit for real discussions with smart relevance scoring, spam filtering, and time-weighted sentiment analysis."
+              iconEl={<RedditIcon size={24} />} color="#f97316" tag="Check 6"
+              title="Reddit Community Check"
+              desc="Searches Reddit for real discussion of the product, filters out 60+ off-topic communities, and weighs each thread by how clearly it's about this product."
             />
             <FeatureCard
               iconEl={<DollarSign size={24} />} color="#06b6d4" tag="Bonus"
@@ -998,7 +1003,7 @@ export default function Home() {
                   </div>
                 </div>
                 <div style={{ fontSize: 11, color: '#475569', textAlign: 'center' }}>
-                  Adjusted by confidence level when fewer than 50 reviews are available
+                  With fewer than 5 readable reviews, the review half is held at a neutral 50 and flagged
                 </div>
               </div>
             </div>
@@ -1017,17 +1022,15 @@ export default function Home() {
                 </div>
                 <div>
                   <div style={{ fontSize: 15, fontWeight: 700, color: '#f1f5f9' }}>Review Analysis</div>
-                  <div style={{ fontSize: 11, color: '#475569' }}>7 signals checked per product</div>
+                  <div style={{ fontSize: 11, color: '#475569' }}>4 checks plus a sample-size guard</div>
                 </div>
               </div>
               {[
-                { iconEl: <TrendingUp size={16} />, label: 'Review burst detection', desc: 'Spots unnatural spikes - 50 reviews in one day is a red flag' },
-                { iconEl: <Star size={16} />, label: 'Rating clustering', desc: '95% five-stars with no 2-3 stars? That\'s not natural' },
-                { iconEl: <CheckCircle size={16} />, label: 'Verified purchase ratio', desc: 'More unverified reviewers = less trustworthy' },
-                { iconEl: <Type size={16} />, label: 'Text quality analysis', desc: 'Detects generic, copy-paste, or AI-generated review language' },
-                { iconEl: <Frown size={16} />, label: 'Sentiment-rating mismatch', desc: '5 stars but says "terrible product"? Caught.' },
-                { iconEl: <Copy size={16} />, label: 'Duplicate review detection', desc: 'Finds copy-pasted reviews from fake review farms' },
-                { iconEl: <Hourglass size={16} />, label: 'Temporal decay', desc: 'Recent red flags weigh more than old ones' },
+                { iconEl: <TrendingUp size={16} />, label: 'Review burst detection', desc: 'One week with more than 5x the usual reviews (and over 20) is a red flag' },
+                { iconEl: <Star size={16} />, label: 'Rating clustering', desc: 'Over 80% five-stars with under 5% two- and three-stars isn\'t natural' },
+                { iconEl: <CheckCircle size={16} />, label: 'Verified purchase ratio', desc: 'Over 40% unverified reviews costs points; over 60% costs more' },
+                { iconEl: <Type size={16} />, label: 'Short, generic reviews', desc: 'When most reviews are under 10 words, they say nothing real' },
+                { iconEl: <Hourglass size={16} />, label: 'Sample-size guard', desc: 'Too few reviews to judge? You get a warning, not a fake-confident grade' },
               ].map(s => (
                 <div key={s.label} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', marginBottom: 14 }}>
                   <div style={{ flexShrink: 0, marginTop: 2 }}>{s.iconEl}</div>
@@ -1042,7 +1045,7 @@ export default function Home() {
                 background: 'rgba(99,102,241,0.06)', border: '1px solid rgba(99,102,241,0.15)',
                 fontSize: 12, color: '#94a3b8', lineHeight: 1.5,
               }}>
-                Each red flag <strong style={{ color: '#c7d2fe' }}>multiplies</strong> the penalty - so two problems compound rather than just add up. One flag barely affects the score, but three signals together drop it significantly.
+                Each red flag <strong style={{ color: '#c7d2fe' }}>subtracts points</strong> from 100: 25 for a high-risk flag, 15 for medium and 8 for low. The full method is public: <Link to="/how-it-works/" style={{ color: '#a5b4fc' }}>how ReviewLens scores reviews</Link>.
               </div>
             </div>
 
@@ -1067,8 +1070,8 @@ export default function Home() {
                 { iconEl: <Search size={16} />, label: 'Smart product matching', desc: 'Uses product ID, brand name, and key nouns - not just the full title' },
                 { iconEl: <Target size={16} />, label: 'Relevance scoring', desc: 'Every Reddit post gets a relevance score. Low-relevance posts are filtered out' },
                 { iconEl: <Filter size={16} />, label: 'Spam subreddit filter', desc: '60+ deal-posting, meme, and off-topic subreddits are blocked automatically' },
-                { iconEl: <ArrowUpCircle size={16} />, label: 'Upvote weighting', desc: 'A post with 2,000 upvotes influences the score more than one with 3' },
-                { iconEl: <Clock size={16} />, label: 'Time-weighted sentiment', desc: 'Recent posts matter more - a review from last month outweighs one from 2 years ago' },
+                { iconEl: <ArrowUpCircle size={16} />, label: 'Top threads first', desc: 'Threads are sorted by upvotes so you can read the most-discussed ones yourself' },
+                { iconEl: <Clock size={16} />, label: 'Relevance-weighted sentiment', desc: 'Threads clearly about this product move the score more than passing mentions' },
                 { iconEl: <MessageCircle size={16} />, label: 'Positive/negative language', desc: 'We scan each post for sentiment signals using word-boundary keyword matching' },
               ].map(s => (
                 <div key={s.label} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', marginBottom: 14 }}>
@@ -1182,7 +1185,7 @@ export default function Home() {
             <p style={{ fontSize: 16, color: '#64748b', marginBottom: 36, lineHeight: 1.7 }}>
               Install ReviewLens for free and shop with confidence. Available on Chrome - works on Amazon, Walmart, eBay, and Etsy.
             </p>
-            <a href="https://chromewebstore.google.com/detail/reviewlens-fake-review-de/ncneomnblmiefoplgpcpkjijkhpafkei" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ fontSize: 16, padding: '16px 36px' }}>
+            <a href={CHROME_STORE_URL} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ fontSize: 16, padding: '16px 36px' }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
               </svg>
@@ -1194,6 +1197,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <JsonLd schema={organizationSchema()} />
+      <JsonLd schema={websiteSchema()} />
       <JsonLd schema={softwareApplicationSchema()} />
     </main>
   );

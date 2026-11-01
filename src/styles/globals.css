@@ -160,3 +160,11 @@ img { max-width: 100%; }
   transition: border-color 0.2s, transform 0.2s;
 }
 .card:hover { border-color: var(--border2); transform: translateY(-3px); }
+
+/* FAQ: category list beside the questions on wide screens, above them on phones. */
+.faq-layout { display: grid; grid-template-columns: 200px 1fr; gap: 3rem; align-items: start; }
+.faq-nav { position: sticky; top: 6rem; }
+@media (max-width: 760px) {
+  .faq-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .faq-nav { position: static; }
+}

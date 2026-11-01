@@ -38,10 +38,12 @@ export default function Footer() {
               Product
             </div>
             {[
-              { label: 'Features', to: '/features' },
-              { label: 'Blog', to: '/blog' },
-              { label: 'FAQ', to: '/faq' },
-              { label: 'Privacy Policy', to: '/privacy' },
+              { label: 'Features', to: '/features/' },
+              { label: 'How it works', to: '/how-it-works/' },
+              { label: 'Web checker', to: '/analyze/' },
+              { label: 'Blog', to: '/blog/' },
+              { label: 'FAQ', to: '/faq/' },
+              { label: 'Privacy Policy', to: '/privacy/' },
             ].map(l => (
               <Link key={l.to} to={l.to} style={{
                 display: 'block', fontSize: 14, color: '#4b5563',
@@ -58,18 +60,35 @@ export default function Footer() {
           {/* Supported */}
           <div>
             <div style={{ fontSize: 11, fontWeight: 700, color: '#374151', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 16 }}>
-              Supported Platforms
+              Review checkers
             </div>
             {[
-              { label: 'Amazon', color: '#f59e0b' },
-              { label: 'Walmart', color: '#0071CE' },
-              { label: 'eBay', color: '#e53238' },
-              { label: 'Etsy', color: '#f1641e' },
+              { label: 'Amazon review checker', color: '#f59e0b', to: '/amazon-review-checker/' },
+              { label: 'Walmart review checker', color: '#0071CE', to: '/walmart-review-checker/' },
+              { label: 'eBay review checker', color: '#e53238', to: '/ebay-review-checker/' },
+              { label: 'Etsy review checker', color: '#f1641e', to: '/etsy-review-checker/' },
             ].map(p => (
-              <div key={p.label} style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 10 }}>
-                <div style={{ width: 6, height: 6, borderRadius: '50%', background: p.color }} />
-                <span style={{ fontSize: 14, color: '#4b5563' }}>{p.label}</span>
-              </div>
+              <Link key={p.label} to={p.to} style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 10, fontSize: 14, color: '#4b5563' }}>
+                <span style={{ width: 6, height: 6, borderRadius: '50%', background: p.color, flexShrink: 0 }} />
+                {p.label}
+              </Link>
+            ))}
+          </div>
+
+          {/* Guides */}
+          <div>
+            <div style={{ fontSize: 11, fontWeight: 700, color: '#374151', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 16 }}>
+              Guides
+            </div>
+            {[
+              { label: 'Fakespot alternatives', to: '/fakespot-alternative/' },
+              { label: 'ReviewMeta alternatives', to: '/reviewmeta-alternative/' },
+              { label: 'Fake review statistics', to: '/fake-review-statistics/' },
+              { label: 'Spot fake Amazon reviews', to: '/blog/how-to-spot-fake-amazon-reviews-2026/' },
+            ].map(l => (
+              <Link key={l.to} to={l.to} style={{ display: 'block', fontSize: 14, color: '#4b5563', marginBottom: 10 }}>
+                {l.label}
+              </Link>
             ))}
           </div>
 
@@ -100,7 +119,7 @@ export default function Footer() {
           flexWrap: 'wrap', gap: 12,
         }}>
           <span style={{ fontSize: 13, color: '#374151' }}>
-            © {year} ReviewLens. All rights reserved.
+            © {year} ReviewLens by Kavyn Ventures Pty Ltd. All rights reserved.
           </span>
           <span style={{ fontSize: 13, color: '#374151' }}>
             Built to protect shoppers from fake reviews.

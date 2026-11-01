@@ -1,11 +1,9 @@
-// SPA fallback for GitHub Pages.
+// Fallback page for unknown paths on GitHub Pages.
 //
-// GitHub Pages doesn't natively support history-API SPA routing — a direct
-// visit to /reviewlense/features returns its built-in 404 page instead of
-// loading our React app. The trick: ship dist/404.html as a copy of
-// dist/index.html. When a user lands on any unknown path, GitHub serves the
-// 404.html (which IS the SPA), the bundle boots, React Router takes over,
-// and the user sees the right route — all in one round trip.
+// Every real page is prerendered into its own folder (prerender-routes.mjs).
+// Any other path gets dist/404.html, served with a 404 status. That file is a
+// copy of the empty app shell, so the app boots and shows its Not found page.
+// This must run BEFORE prerendering, while dist/index.html is still the shell.
 //
 // Runs after `vite build` as part of `npm run build`.
 

@@ -43,8 +43,9 @@ export default function Goodbye() {
   return (
     <main style={{ paddingTop: '5rem', minHeight: '80vh' }}>
       <SEO
-        title="Goodbye — Help Us Improve ReviewLens"
+        title="Goodbye: Help Us Improve ReviewLens"
         description="Tell us why you uninstalled. One question, 20 seconds. Helps us build a better tool."
+        noindex
       />
       {/* Hero */}
       <section
@@ -210,14 +211,14 @@ export default function Goodbye() {
         </Link>
         <span style={{ margin: '0 10px' }}>·</span>
         <Link
-          to="/faq"
+          to="/faq/"
           style={{ color: 'var(--sub)', textDecoration: 'underline' }}
         >
           FAQ
         </Link>
         <span style={{ margin: '0 10px' }}>·</span>
         <Link
-          to="/privacy"
+          to="/privacy/"
           style={{ color: 'var(--sub)', textDecoration: 'underline' }}
         >
           Privacy

@@ -37,7 +37,7 @@ export default function Analyze() {
   // (Pre-migration this read from window.location.hash because HashRouter
   // packed everything into the fragment.)
   const initialUrl =
-    new URLSearchParams(window.location.search).get('url') || '';
+    typeof window === 'undefined' ? '' : new URLSearchParams(window.location.search).get('url') || '';
 
   const [state, setState] = useState<State>({ kind: 'hero' });
 

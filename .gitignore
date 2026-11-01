@@ -22,3 +22,4 @@ Thumbs.db
 
 # Vite temp files
 vite.config.ts.timestamp-*
+dist-ssr

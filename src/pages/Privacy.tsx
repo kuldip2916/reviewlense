@@ -1,5 +1,8 @@
 import { useEffect } from 'react';
 import { ShieldOff, Globe, Radio, Gift } from '../components/Icons';
+
+const code = { background: 'var(--surface-2)', padding: '0.1em 0.3em', borderRadius: '3px', fontSize: '0.875em', color: 'var(--accent)' };
+const strong = { color: 'var(--text-primary)' };
 import SEO from '../components/SEO';
 
 /* ─── Section component ─────────────────────────────── */
@@ -51,9 +54,9 @@ export default function Privacy() {
   return (
     <main style={{ paddingTop: '5rem' }}>
       <SEO
-        title="Privacy Policy — ReviewLens"
-        description="ReviewLens collects no personal data. Everything stays in your browser. Read the full privacy policy."
-        canonical="/privacy"
+        title="Privacy Policy | ReviewLens"
+        description="ReviewLens collects no personal data. See exactly what stays in your browser, what anonymous counts it sends, and how to turn them off."
+        canonical="/privacy/"
       />
       {/* Hero */}
       <section style={{ padding: '4rem 1.5rem 3rem', textAlign: 'center', maxWidth: '700px', margin: '0 auto' }}>
@@ -74,7 +77,7 @@ export default function Privacy() {
           or what you buy. Here's exactly how we make that work.
         </p>
         <p style={{ color: 'var(--text-tertiary)', fontSize: '0.825rem', marginTop: '1rem' }}>
-          Last updated: March 1, 2026
+          Last updated: November 1, 2026
         </p>
       </section>
 
@@ -84,25 +87,25 @@ export default function Privacy() {
           <InfoCard
             icon={<ShieldOff size={24} color="#22c55e" />}
             title="No personal data collected"
-            description="We don't collect your name, email, browsing history, or any personally identifiable information."
+            description="We don't collect your name, email, browsing history, or any personally identifiable information. There are no accounts."
             color="#22c55e"
           />
           <InfoCard
             icon={<Globe size={24} color="#6366f1" />}
-            title="Everything stays in your browser"
-            description="Price history and cached results are stored in chrome.storage.local - a secure area inside Chrome itself, not as files on your hard drive. Never sent to our servers."
+            title="Shopping data stays in your browser"
+            description="Price history and cached results are stored in chrome.storage.local, inside Chrome itself. They are never sent to our servers."
             color="#6366f1"
           />
           <InfoCard
             icon={<Radio size={24} color="#f59e0b" />}
-            title="No ReviewLens servers"
-            description="All API calls go directly from your browser to Amazon, Walmart, eBay, Etsy, and Reddit. We are not in the middle."
+            title="Anonymous counts only"
+            description="The extension sends anonymous usage counts, like which store a check ran on and its grade. Never product IDs, page addresses or prices. You can turn them off."
             color="#f59e0b"
           />
           <InfoCard
             icon={<Gift size={24} color="#ec4899" />}
-            title="No monetisation of data"
-            description="We have no advertising business model. ReviewLens is free because it costs us nothing to run - there are no servers to pay for."
+            title="Funded by affiliate links, not data"
+            description="We never sell or share data. When ReviewLens suggests an Amazon product or deal and you buy, we may earn a commission. It never changes a grade."
             color="#ec4899"
           />
         </div>
@@ -114,102 +117,61 @@ export default function Privacy() {
 
           <Section title="1. Who We Are">
             <p>
-              ReviewLens is a free, open-source Chrome extension created to help consumers make
-              better-informed purchasing decisions. The extension is not operated by a company with
-              a data-collection business model. There are no backend servers, no user accounts,
-              and no data pipelines.
+              ReviewLens is a free Chrome extension made by Kavyn Ventures Pty Ltd to help shoppers judge
+              product reviews before they buy. It has no user accounts and does not collect personal data.
+              This policy covers the extension and the website at reviewlense.com.
             </p>
           </Section>
 
-          <Section title="2. What Data We Collect">
-            <p style={{ marginBottom: '1rem' }}>
-              <strong style={{ color: 'var(--text-primary)' }}>We collect no personal data.</strong>
-            </p>
-            <p style={{ marginBottom: '1rem' }}>
-              The only data stored by ReviewLens is:
-            </p>
+          <Section title="2. What Is Stored in Your Browser">
+            <p style={{ marginBottom: '1rem' }}>ReviewLens stores two things, both inside your browser:</p>
             <ul style={{ paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1rem' }}>
               <li>
-                <strong style={{ color: 'var(--text-primary)' }}>Price history</strong> - The price of product pages you visit while the extension is active. Stored in <code style={{ background: 'var(--surface-2)', padding: '0.1em 0.3em', borderRadius: '3px', fontSize: '0.875em', color: 'var(--accent)' }}>chrome.storage.local</code> with the key format <code style={{ background: 'var(--surface-2)', padding: '0.1em 0.3em', borderRadius: '3px', fontSize: '0.875em', color: 'var(--accent)' }}>price_{'{'}platform{'}'}_{'{'} productId{'}'}</code>.
+                <strong style={strong}>Price history</strong>: the price of product pages you visit with the extension active,
+                stored in <code style={code}>chrome.storage.local</code> per store and product.
               </li>
               <li>
-                <strong style={{ color: 'var(--text-primary)' }}>Analysis cache</strong> - The results of review analysis (score, flags, Reddit sentiment) cached for 24 hours to avoid repeated API calls. Stored in <code style={{ background: 'var(--surface-2)', padding: '0.1em 0.3em', borderRadius: '3px', fontSize: '0.875em', color: 'var(--accent)' }}>chrome.storage.local</code>.
+                <strong style={strong}>Analysis cache</strong>: the score, flags and Reddit results for a product, kept for 24
+                hours so repeat visits are instant. Also in <code style={code}>chrome.storage.local</code>.
               </li>
             </ul>
-            <div style={{ padding: '1rem 1.25rem', background: 'rgba(99,102,241,0.06)', border: '1px solid rgba(99,102,241,0.15)', borderRadius: '0.75rem', marginBottom: '1rem' }}>
-              <p style={{ marginBottom: '0.5rem' }}>
-                <strong style={{ color: 'var(--text-primary)' }}>What is chrome.storage.local?</strong>
-              </p>
-              <p style={{ fontSize: '0.875rem' }}>
-                It's a secure storage area built into Chrome itself, managed by the browser. It is <strong style={{ color: 'var(--text-primary)' }}>not</strong> the same as saving files on your computer's hard drive. This data lives inside Chrome's own internal database, is only accessible by the ReviewLens extension, and is automatically deleted when you uninstall the extension. No files are created on your desktop, documents folder, or anywhere else on your file system.
-              </p>
-            </div>
             <p>
-              This data never leaves your browser. It is not transmitted to any server operated by ReviewLens.
+              <code style={code}>chrome.storage.local</code> is a storage area built into Chrome and tied to the extension. It is
+              not a file on your hard drive, and this data never leaves your browser.
             </p>
           </Section>
 
-          <Section title="3. Third-Party API Calls">
-            <p style={{ marginBottom: '1rem' }}>
-              To provide its analysis, ReviewLens makes network requests directly from your browser to the following third-party services:
-            </p>
+          <Section title="3. Network Requests">
+            <p style={{ marginBottom: '1rem' }}>To do its job, ReviewLens makes these requests:</p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1rem' }}>
               {[
-                { name: 'Amazon', url: 'amazon.com', desc: 'Fetches product reviews for Amazon listings. Subject to Amazon\'s Privacy Policy.' },
-                { name: 'Walmart', url: 'walmart.com', desc: 'Fetches product reviews for Walmart listings. Subject to Walmart\'s Privacy Policy.' },
-                { name: 'eBay', url: 'ebay.com', desc: 'Fetches product reviews for eBay listings. Subject to eBay\'s Privacy Policy.' },
-                { name: 'Etsy', url: 'etsy.com', desc: 'Fetches product reviews for Etsy listings. Subject to Etsy\'s Privacy Policy.' },
-                { name: 'Reddit', url: 'reddit.com', desc: 'Searches for product discussions using Reddit\'s public search API. Subject to Reddit\'s Privacy Policy.' },
-              ].map(({ name, url, desc }) => (
-                <div key={name} style={{
-                  padding: '0.875rem 1rem',
-                  background: 'var(--surface-2)',
-                  borderRadius: '0.5rem',
-                  display: 'flex',
-                  gap: '0.75rem',
-                  alignItems: 'flex-start',
-                }}>
-                  <div style={{ minWidth: '80px' }}>
-                    <span style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.875rem' }}>{name}</span>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)' }}>{url}</div>
-                  </div>
+                { name: 'Amazon, Walmart, eBay, Etsy', desc: 'Fetches the reviews for the product you are viewing, directly from your browser. Subject to that store\'s privacy policy.' },
+                { name: 'Reddit', desc: 'Searches for discussions of the product, either directly from your browser or through our Reddit search proxy. The proxy receives search terms built from the product name, not who you are, and keeps results for up to 12 hours so repeat searches are fast.' },
+                { name: 'ReviewLens usage counter', desc: 'Receives the anonymous counts listed in section 6, unless you switch them off.' },
+                { name: 'ReviewLens web checker', desc: 'When you paste a product link at reviewlense.com/analyze, the link is sent to our analyzer, which fetches that product\'s public reviews and returns a grade. The link is not stored. To prevent abuse, the analyzer keeps a request counter for up to 2 hours, keyed by a one-way hash of your network address.' },
+              ].map(({ name, desc }) => (
+                <div key={name} style={{ padding: '0.875rem 1rem', background: 'var(--surface-2)', borderRadius: '0.5rem' }}>
+                  <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.875rem', marginBottom: '0.25rem' }}>{name}</div>
                   <div style={{ fontSize: '0.85rem' }}>{desc}</div>
                 </div>
               ))}
             </div>
             <p>
-              These requests include standard HTTP headers (including your IP address as seen by those services) and are subject to those platforms' own privacy policies. ReviewLens does not control or receive the data those services process.
+              Like any web request, these include standard headers, including your IP address as seen by the receiving service.
+              Our own servers do not store IP addresses.
             </p>
           </Section>
 
           <Section title="4. Permissions Explained">
-            <p style={{ marginBottom: '1rem' }}>
-              ReviewLens requests the following Chrome permissions:
-            </p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               {[
-                { perm: 'storage', reason: 'To save price history and analysis cache in chrome.storage.local (inside the browser, not on your hard drive).' },
-                { perm: 'scripting', reason: 'To inject a small script into product pages that reads the displayed price and product ID.' },
-                { perm: 'tabs', reason: 'To detect when you navigate to a supported product page so ReviewLens can activate.' },
-                { perm: 'host permissions (amazon, walmart, ebay, etsy)', reason: 'Required to fetch review data and inject the ReviewLens button on product pages.' },
+                { perm: 'activeTab', reason: 'To read the product page you are on when you open the ReviewLens popup.' },
+                { perm: 'storage', reason: 'To save price history and the analysis cache in chrome.storage.local.' },
+                { perm: 'scripting', reason: 'To run a small script in the product page that reads reviews, the displayed price and the product ID.' },
+                { perm: 'host permissions', reason: 'Amazon, Walmart, eBay and Etsy store sites to read reviews and show the grade; Reddit to search for discussions; and our usage counter.' },
               ].map(({ perm, reason }) => (
-                <div key={perm} style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'auto 1fr',
-                  gap: '0.75rem',
-                  alignItems: 'flex-start',
-                  padding: '0.75rem 1rem',
-                  background: 'var(--surface-2)',
-                  borderRadius: '0.5rem',
-                }}>
-                  <code style={{
-                    background: 'var(--accent-subtle)',
-                    color: 'var(--accent)',
-                    padding: '0.15em 0.5em',
-                    borderRadius: '3px',
-                    fontSize: '0.8rem',
-                    whiteSpace: 'nowrap',
-                  }}>{perm}</code>
+                <div key={perm} style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '0.75rem', alignItems: 'flex-start', padding: '0.75rem 1rem', background: 'var(--surface-2)', borderRadius: '0.5rem' }}>
+                  <code style={{ background: 'var(--accent-subtle)', color: 'var(--accent)', padding: '0.15em 0.5em', borderRadius: '3px', fontSize: '0.8rem', whiteSpace: 'nowrap' }}>{perm}</code>
                   <span style={{ fontSize: '0.85rem' }}>{reason}</span>
                 </div>
               ))}
@@ -217,120 +179,86 @@ export default function Privacy() {
           </Section>
 
           <Section title="5. Data Retention & Deletion">
-            <p style={{ marginBottom: '1rem' }}>
-              Data stored in your browser by ReviewLens is retained as follows:
-            </p>
             <ul style={{ paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.4rem', marginBottom: '1rem' }}>
-              <li><strong style={{ color: 'var(--text-primary)' }}>Price history:</strong> Maximum 60 data points per product, maximum 90 days. Oldest entries are automatically pruned.</li>
-              <li><strong style={{ color: 'var(--text-primary)' }}>Analysis cache:</strong> Expires after 24 hours and is replaced on the next visit.</li>
+              <li><strong style={strong}>Price history:</strong> at most 60 data points per product and 90 days; older entries are removed automatically.</li>
+              <li><strong style={strong}>Analysis cache:</strong> expires after 24 hours.</li>
+              <li><strong style={strong}>Anonymous usage counts:</strong> aggregated per UTC day on our server and deleted automatically after 90 days.</li>
             </ul>
-            <p style={{ marginBottom: '1rem' }}>
-              To delete all ReviewLens data manually:
-            </p>
-            <ol style={{ paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-              <li>Open Chrome DevTools (F12 or Cmd+Option+I)</li>
-              <li>Go to the <strong style={{ color: 'var(--text-primary)' }}>Application</strong> tab</li>
-              <li>Expand <strong style={{ color: 'var(--text-primary)' }}>Storage → Local Storage</strong></li>
-              <li>Find the entry starting with <code style={{ background: 'var(--surface-2)', padding: '0.1em 0.3em', borderRadius: '3px', fontSize: '0.875em', color: 'var(--accent)' }}>chrome-extension://</code></li>
-              <li>Select and delete any keys starting with <code style={{ background: 'var(--surface-2)', padding: '0.1em 0.3em', borderRadius: '3px', fontSize: '0.875em', color: 'var(--accent)' }}>price_</code> or <code style={{ background: 'var(--surface-2)', padding: '0.1em 0.3em', borderRadius: '3px', fontSize: '0.875em', color: 'var(--accent)' }}>cache_</code></li>
-            </ol>
+            <p>Uninstalling ReviewLens deletes everything it stored in your browser.</p>
           </Section>
 
           <Section title="6. Anonymous Usage Telemetry">
             <p style={{ marginBottom: '1rem' }}>
-              Starting with v1.7, ReviewLens sends a small number of anonymous
-              aggregate counters to our own Cloudflare Worker so we can
-              understand how the extension is used and where to improve it.
-              This is the entire list of what's sent:
+              ReviewLens sends a small number of anonymous counters to our own Cloudflare Worker so we can see how the extension
+              is used and where to improve it. This is the complete list:
             </p>
             <ul style={{ paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1rem' }}>
+              <li><strong style={strong}>install</strong>: the extension was installed, with its version and your browser language.</li>
+              <li><strong style={strong}>first_analysis</strong>: your first check, with the store (for example amazon) and the grade.</li>
               <li>
-                <strong style={{ color: 'var(--text-primary)' }}>install</strong> -
-                the extension was installed. Payload: <code>{'{ version, locale }'}</code>.
+                <strong style={strong}>analysis_complete</strong>: each later check, with the store, the grade, the number of red flags,
+                how many reviews were read (as a range, such as 5 to 19), whether Reddit returned posts, and which suggestion
+                button was shown.
               </li>
               <li>
-                <strong style={{ color: 'var(--text-primary)' }}>first_analysis</strong> -
-                the first product you ever analyzed. Payload: <code>{'{ platform, grade }'}</code>
-                - e.g. <code>amazon</code>, <code>B</code>. Never the product ID or URL.
+                <strong style={strong}>popup_opened_unsupported</strong>: you opened ReviewLens on a site it does not support, with the
+                kind of page (search, homepage or other) and the site's domain name, such as bestbuy.com. Never the full address;
+                IP addresses and local addresses are dropped. This tells us which store to add next.
+              </li>
+              <li><strong style={strong}>overlay_dismissed</strong>: you closed the on-page panel. No other data.</li>
+              <li><strong style={strong}>affiliate_click</strong>: you clicked a suggestion button, with the button type and the store.</li>
+              <li>
+                <strong style={strong}>daily_active</strong>: at most once a day while you use ReviewLens, with the version, how long
+                ago it was installed (as a range, such as 1 to 6 days), and whether this is the first active day of the week and of
+                the month. This lets us count daily, weekly and monthly users without any identifier.
               </li>
               <li>
-                <strong style={{ color: 'var(--text-primary)' }}>analysis_complete</strong> -
-                any subsequent analysis. Payload: <code>{'{ platform, grade, flag_count }'}</code>.
-              </li>
-              <li>
-                <strong style={{ color: 'var(--text-primary)' }}>popup_opened_unsupported</strong> -
-                you clicked the icon on a site that isn't one of the four
-                supported stores. Payload: <code>{'{ domain }'}</code>, bucketed to
-                <code>amazon / walmart / ebay / etsy / other</code>. Helps us
-                prioritise which new site to add next.
-              </li>
-              <li>
-                <strong style={{ color: 'var(--text-primary)' }}>overlay_dismissed</strong> -
-                you closed the floating overlay on a product page. No payload.
+                <strong style={strong}>uninstall</strong>: when you uninstall, the goodbye page link carries the version and the same
+                install-age range, counted once.
               </li>
             </ul>
             <p style={{ marginBottom: '1rem' }}>
-              <strong style={{ color: 'var(--text-primary)' }}>What is never sent:</strong>{' '}
-              product IDs, URLs, page titles, review text, prices, IP addresses,
-              cookies, browser fingerprints, or any other personal data.
+              <strong style={strong}>Never sent:</strong> product IDs, page addresses, page titles, review text, prices, cookies,
+              browser fingerprints, or any other personal data.
             </p>
             <p style={{ marginBottom: '1rem' }}>
-              The receiving server (a Cloudflare Worker under our control) does
-              not log IP addresses. Counters are aggregated per UTC day and
-              automatically deleted after 90 days.
+              The receiving server does not log IP addresses. Counters are aggregated per UTC day and automatically deleted after 90
+              days. Aggregate figures, such as the share of checks that earned each grade, may be published on this website.
             </p>
             <p>
-              <strong style={{ color: 'var(--text-primary)' }}>Opt out any time.</strong>{' '}
-              Click the small dot next to the version in the bottom-left of the
-              ReviewLens popup. When it's grey, telemetry is off. When it's
-              green, it's on.
+              <strong style={strong}>Opt out any time.</strong> Click the small dot next to the version number at the bottom left
+              of the ReviewLens popup. Grey means telemetry is off; green means it is on. When it is off, none of the counters above
+              are sent and uninstalls are not counted.
             </p>
           </Section>
 
           <Section title="7. Children's Privacy">
             <p>
-              ReviewLens does not knowingly collect information from anyone under the age of 13.
-              The extension does not require user registration and collects no personal information
-              from any user, regardless of age.
+              ReviewLens does not knowingly collect information from anyone under the age of 13. It requires no registration and
+              collects no personal information from any user, regardless of age.
             </p>
           </Section>
 
           <Section title="8. Changes to This Policy">
             <p>
-              If we make material changes to this privacy policy, we will update the "Last updated"
-              date at the top of this page and, where appropriate, notify users through the Chrome
-              Web Store extension update mechanism.
+              If we make material changes to this policy, we will update the "Last updated" date at the top of this page and, where
+              appropriate, tell users through an extension update.
             </p>
           </Section>
 
           <Section title="9. Contact">
-            <p>
-              Questions about this privacy policy? Open an issue on our GitHub repository.
-              We read everything.
-            </p>
+            <p>Questions about this policy? Open an issue on our public GitHub repository and we will reply there.</p>
             <div style={{ marginTop: '1rem' }}>
               <a
-                href="https://github.com"
+                href="https://github.com/kuldip2916/review-lense/issues"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  color: 'var(--accent)',
-                  textDecoration: 'none',
-                  fontSize: '0.9rem',
-                  fontWeight: 500,
-                }}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent)', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                </svg>
-                GitHub - Open an Issue
+                Open an issue on GitHub
               </a>
             </div>
           </Section>
-
         </div>
       </div>
     </main>
