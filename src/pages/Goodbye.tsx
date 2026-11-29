@@ -179,7 +179,7 @@ export default function Goodbye() {
               }}
             >
               ReviewLens is free and always will be. No account, no tracking of
-              what you shop for - everything stays in your browser.
+              what you shop for: your shopping data stays in your browser.
             </p>
             <a
               href={CHROME_STORE_URL}

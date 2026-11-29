@@ -198,7 +198,7 @@ export default function FAQ() {
         },
         {
           q: 'What network requests does the extension make?',
-          a: "To the store you're on (Amazon, Walmart, eBay or Etsy) to read reviews; to Reddit, directly or through our Reddit search proxy, with the product's search terms; and to our anonymous usage counter unless you've switched it off. The web checker on reviewlense.com sends the link you paste to our analyzer so it can fetch that product's reviews.",
+          a: "To the store you're on (Amazon, Walmart, eBay or Etsy) to read reviews; to our own server, which searches Reddit, and YouTube when you ask for video reviews, with search terms built from the product name; and to our anonymous usage counter unless you've switched it off. The web checker on reviewlense.com sends the link you paste to our analyzer so it can fetch that product's reviews.",
         },
         {
           q: 'Where exactly is my data stored?',
@@ -209,8 +209,8 @@ export default function FAQ() {
           a: 'Yes. Uninstalling ReviewLens deletes all of its price history and cached results. A built-in clear button is on our list.',
         },
         {
-          q: 'Why does the extension need access to Amazon, Walmart, eBay, Etsy and Reddit?',
-          a: "It needs to run on product pages to read reviews and the displayed price and to show its grade, and it needs Reddit to search for discussions. It doesn't collect any other page content.",
+          q: 'Why does the extension need access to Amazon, Walmart, eBay and Etsy?',
+          a: "It needs to run on product pages to read reviews and the displayed price and to show its grade. Its only other access is to our own server, for the anonymous usage counts and the Reddit and YouTube searches. It doesn't collect any other page content.",
         },
       ],
     },
