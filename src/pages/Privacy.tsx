@@ -77,7 +77,7 @@ export default function Privacy() {
           or what you buy. Here's exactly how we make that work.
         </p>
         <p style={{ color: 'var(--text-tertiary)', fontSize: '0.825rem', marginTop: '1rem' }}>
-          Last updated: November 1, 2026
+          Last updated: November 19, 2026
         </p>
       </section>
 
@@ -146,7 +146,8 @@ export default function Privacy() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1rem' }}>
               {[
                 { name: 'Amazon, Walmart, eBay, Etsy', desc: 'Fetches the reviews for the product you are viewing, directly from your browser. Subject to that store\'s privacy policy.' },
-                { name: 'Reddit', desc: 'Searches for discussions of the product, either directly from your browser or through our Reddit search proxy. The proxy receives search terms built from the product name, not who you are, and keeps results for up to 12 hours so repeat searches are fast.' },
+                { name: 'Reddit', desc: 'Searches for discussions of the product through our Reddit search proxy. The proxy receives search terms built from the product name, not who you are, and keeps results for up to 12 hours so repeat searches are fast.' },
+                { name: 'YouTube', desc: 'When you ask for video reviews, our server searches YouTube with search terms built from the product name, so YouTube sees our server, not you. Results are kept for up to 3 days to stay within YouTube\'s daily limit, and to prevent abuse, searches are counted per hour using a one-way hash of your network address.' },
                 { name: 'ReviewLens usage counter', desc: 'Receives the anonymous counts listed in section 6, unless you switch them off.' },
                 { name: 'ReviewLens web checker', desc: 'When you paste a product link at reviewlense.com/analyze, the link is sent to our analyzer, which fetches that product\'s public reviews and returns a grade. The link is not stored. To prevent abuse, the analyzer keeps a request counter for up to 2 hours, keyed by a one-way hash of your network address.' },
               ].map(({ name, desc }) => (
@@ -158,7 +159,8 @@ export default function Privacy() {
             </div>
             <p>
               Like any web request, these include standard headers, including your IP address as seen by the receiving service.
-              Our own servers do not store IP addresses.
+              Our own servers do not store IP addresses. Links you open from ReviewLens, such as a Reddit or YouTube search or a
+              video, take you to that site, which has its own privacy policy.
             </p>
           </Section>
 
@@ -168,7 +170,7 @@ export default function Privacy() {
                 { perm: 'activeTab', reason: 'To read the product page you are on when you open the ReviewLens popup.' },
                 { perm: 'storage', reason: 'To save price history and the analysis cache in chrome.storage.local.' },
                 { perm: 'scripting', reason: 'To run a small script in the product page that reads reviews, the displayed price and the product ID.' },
-                { perm: 'host permissions', reason: 'Amazon, Walmart, eBay and Etsy store sites to read reviews and show the grade; Reddit to search for discussions; and our usage counter.' },
+                { perm: 'host permissions', reason: 'Amazon, Walmart, eBay and Etsy store sites, to read reviews and show the grade; and our own server, which runs the usage counter and the Reddit and YouTube searches.' },
               ].map(({ perm, reason }) => (
                 <div key={perm} style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '0.75rem', alignItems: 'flex-start', padding: '0.75rem 1rem', background: 'var(--surface-2)', borderRadius: '0.5rem' }}>
                   <code style={{ background: 'var(--accent-subtle)', color: 'var(--accent)', padding: '0.15em 0.5em', borderRadius: '3px', fontSize: '0.8rem', whiteSpace: 'nowrap' }}>{perm}</code>

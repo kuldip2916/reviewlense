@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ShieldCheck, Search, Globe, TrendingUp, Star, CheckCircle, BarChart, AlertTriangle, Zap, DollarSign, Type, Copy, MessageCircle, Lock, Target, ArrowUpCircle, Clock, Filter, Lightbulb, Frown, Hourglass, RedditIcon, Eye, Scale } from '../components/Icons';
 import SEO from '../components/SEO';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { JsonLd, softwareApplicationSchema, organizationSchema, websiteSchema, CHROME_STORE_URL, STORE_RATING } from '../lib/jsonld';
 
 /* ── Animated Score Ring ──────────────────────────────────── */
@@ -602,6 +602,39 @@ function RedditSection() {
   );
 }
 
+/* Hero checker: paste a product link and get its grade without installing.
+   It hands the link to /analyze/, which checks a ?url= link as soon as it opens.
+   A plain GET form underneath, so it also works before the page's script loads. */
+function HeroChecker() {
+  const navigate = useNavigate();
+  const [url, setUrl] = useState('');
+
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const link = url.trim();
+    if (link) navigate(`/analyze/?url=${encodeURIComponent(link)}`);
+  };
+
+  return (
+    <form action="/analyze/" method="get" onSubmit={onSubmit} style={{ maxWidth: 520, marginBottom: 32 }}>
+      <label htmlFor="hero-check-url" style={{ display: 'block', fontSize: 14, fontWeight: 700, color: '#e2e8f0', marginBottom: 10 }}>
+        Try it now, no install needed
+      </label>
+      <div className="hero-checker">
+        <input
+          id="hero-check-url" name="url" type="url" required autoComplete="off"
+          value={url} onChange={(e) => setUrl(e.target.value)}
+          placeholder="Paste a product link"
+        />
+        <button type="submit" className="btn-primary">Check reviews</button>
+      </div>
+      <div style={{ fontSize: 12.5, color: '#64748b', marginTop: 10 }}>
+        Works with Walmart, eBay and Etsy links. Amazon is checked by the free Chrome extension.
+      </div>
+    </form>
+  );
+}
+
 /* ══════════════════════════════════════════════════════════
    HOME PAGE
    ══════════════════════════════════════════════════════════ */
@@ -700,7 +733,7 @@ export default function Home() {
         <div style={{ maxWidth: 1200, margin: '0 auto', width: '100%' }}>
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))',
             gap: 64, alignItems: 'center',
           }}>
             {/* Left: copy */}
@@ -726,6 +759,8 @@ export default function Home() {
                   The free fake review checker for Amazon, Walmart, eBay and Etsy
                 </span>
               </h1>
+
+              <HeroChecker />
 
               <p style={{ fontSize: 18, color: '#64748b', lineHeight: 1.75, marginBottom: 36, maxWidth: 480 }}>
                 ReviewLens instantly detects manipulation patterns, suspicious rating clusters, and fake buyer behavior - then cross-checks with real Reddit community sentiment.
@@ -1130,7 +1165,7 @@ export default function Home() {
           }}>
             <Lock size={18} style={{ flexShrink: 0 }} />
             <span style={{ fontSize: 13, color: '#94a3b8', lineHeight: 1.5 }}>
-              <strong style={{ color: '#e2e8f0' }}>All data stays in your browser.</strong> Scores, price history, and analysis results are stored in <code style={{ background: 'rgba(99,102,241,0.12)', padding: '2px 6px', borderRadius: 4, fontSize: 11, color: '#a5b4fc' }}>chrome.storage.local</code> - a secure storage area managed by Chrome itself. Nothing is sent to our servers because we don't have any.
+              <strong style={{ color: '#e2e8f0' }}>Your shopping data stays in your browser.</strong> Scores, price history and analysis results are stored in <code style={{ background: 'rgba(99,102,241,0.12)', padding: '2px 6px', borderRadius: 4, fontSize: 11, color: '#a5b4fc' }}>chrome.storage.local</code>, a storage area managed by Chrome itself. Our server only receives search words for the Reddit and YouTube lookups, plus anonymous usage counts you can switch off. <Link to="/privacy/" style={{ color: '#a5b4fc' }}>Privacy policy</Link>
             </span>
           </div>
         </div>
@@ -1192,7 +1227,7 @@ export default function Home() {
               Add to Chrome - Free
             </a>
             <div style={{ fontSize: 12, color: '#374151', marginTop: 16 }}>
-              No account · No subscription · No data collected
+              No account · No subscription · No personal data collected
             </div>
           </div>
         </div>
