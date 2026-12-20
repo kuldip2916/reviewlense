@@ -134,7 +134,7 @@ export default function FAQ() {
         },
         {
           q: 'Is ReviewLens free?',
-          a: "Yes. There's no subscription and no premium tier. When ReviewLens suggests an Amazon product, deal or price comparison, some of those links are affiliate links, which is how it's funded. They never change a grade.",
+          a: "Yes. There's no subscription or premium tier, no ads and no affiliate links, and we never sell or share your data.",
         },
         {
           q: 'Do I need to create an account?',

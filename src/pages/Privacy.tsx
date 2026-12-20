@@ -77,7 +77,7 @@ export default function Privacy() {
           or what you buy. Here's exactly how we make that work.
         </p>
         <p style={{ color: 'var(--text-tertiary)', fontSize: '0.825rem', marginTop: '1rem' }}>
-          Last updated: November 19, 2026
+          Last updated: December 20, 2026
         </p>
       </section>
 
@@ -104,8 +104,8 @@ export default function Privacy() {
           />
           <InfoCard
             icon={<Gift size={24} color="#ec4899" />}
-            title="Funded by affiliate links, not data"
-            description="We never sell or share data. When ReviewLens suggests an Amazon product or deal and you buy, we may earn a commission. It never changes a grade."
+            title="No ads, no affiliate links"
+            description="ReviewLens shows no ads and has no affiliate links. We never sell or share data."
             color="#ec4899"
           />
         </div>
@@ -199,8 +199,7 @@ export default function Privacy() {
               <li><strong style={strong}>first_analysis</strong>: your first check, with the store (for example amazon) and the grade.</li>
               <li>
                 <strong style={strong}>analysis_complete</strong>: each later check, with the store, the grade, the number of red flags,
-                how many reviews were read (as a range, such as 5 to 19), whether Reddit returned posts, and which suggestion
-                button was shown.
+                how many reviews were read (as a range, such as 5 to 19), and whether Reddit returned posts.
               </li>
               <li>
                 <strong style={strong}>popup_opened_unsupported</strong>: you opened ReviewLens on a site it does not support, with the
@@ -208,7 +207,6 @@ export default function Privacy() {
                 IP addresses and local addresses are dropped. This tells us which store to add next.
               </li>
               <li><strong style={strong}>overlay_dismissed</strong>: you closed the on-page panel. No other data.</li>
-              <li><strong style={strong}>affiliate_click</strong>: you clicked a suggestion button, with the button type and the store.</li>
               <li>
                 <strong style={strong}>daily_active</strong>: at most once a day while you use ReviewLens, with the version, how long
                 ago it was installed (as a range, such as 1 to 6 days), and whether this is the first active day of the week and of
