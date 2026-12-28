@@ -190,15 +190,15 @@ export default function FAQ() {
       items: [
         {
           q: 'What data does ReviewLens collect?',
-          a: 'No personal data: no name, email, account or browsing history. Price history and cached results stay in your browser. ReviewLens also sends anonymous usage counts, such as which store a check ran on and the grade it got, with no product IDs, page addresses or prices. You can switch these counts off in the extension popup. The privacy policy lists everything.',
+          a: 'No personal data: no name, email, account or browsing history. Price history and cached results stay in your browser. ReviewLens also sends anonymous usage counts and the result of each check: the store, the grade and what it was based on, such as how many reviews it read. It never sends product IDs, page addresses or prices. You can switch all of this off in the extension popup. The privacy policy lists everything.',
         },
         {
           q: 'Do you sell or share my data?',
-          a: "No. ReviewLens doesn't collect personal data, and the anonymous usage counts are only used, in aggregate, to improve the extension.",
+          a: "No. ReviewLens doesn't collect personal data. The anonymous usage counts and check results are only used to improve the extension and for totals we publish, such as the share of checks that get each grade. This website counts visits with Google Analytics, which the privacy policy explains.",
         },
         {
           q: 'What network requests does the extension make?',
-          a: "To the store you're on (Amazon, Walmart, eBay or Etsy) to read reviews; to our own server, which searches Reddit, and YouTube when you ask for video reviews, with search terms built from the product name; and to our anonymous usage counter unless you've switched it off. The web checker on reviewlense.com sends the link you paste to our analyzer so it can fetch that product's reviews.",
+          a: "To the store you're on (Amazon, Walmart, eBay or Etsy) to read reviews; to our own server, which searches Reddit, and YouTube when you ask for video reviews, with search terms built from the product name; and, unless you've switched them off, to our own servers with anonymous usage counts and check results. The web checker on reviewlense.com sends the link you paste to our analyzer so it can fetch that product's reviews.",
         },
         {
           q: 'Where exactly is my data stored?',
@@ -210,7 +210,7 @@ export default function FAQ() {
         },
         {
           q: 'Why does the extension need access to Amazon, Walmart, eBay and Etsy?',
-          a: "It needs to run on product pages to read reviews and the displayed price and to show its grade. Its only other access is to our own server, for the anonymous usage counts and the Reddit and YouTube searches. It doesn't collect any other page content.",
+          a: "It needs to run on product pages to read reviews and the displayed price and to show its grade. Its only other access is to our own servers, for the anonymous usage counts and check results and the Reddit and YouTube searches. It doesn't collect any other page content.",
         },
       ],
     },

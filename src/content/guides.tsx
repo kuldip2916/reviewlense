@@ -766,8 +766,8 @@ export const GUIDES: Article[] = [
 
         <H2>Privacy</H2>
         <P>
-          Analysis runs in your browser. ReviewLens sends anonymous usage counts, like which store a check ran on and the grade it got,
-          but never product IDs, page addresses or prices, and you can switch them off in the extension. Details in the{' '}
+          Analysis runs in your browser. ReviewLens sends anonymous usage counts and check results, like the store, the grade and how many
+          reviews it read, but never product IDs, page addresses or prices, and you can switch them off in the extension. Details in the{' '}
           <A to="/privacy/">privacy policy</A>.
         </P>
       </>

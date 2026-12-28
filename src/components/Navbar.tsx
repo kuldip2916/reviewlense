@@ -44,6 +44,7 @@ export default function Navbar() {
           <img
             src={logoSrc}
             alt="ReviewLens logo"
+            className="nav-logo"
             style={{ width: 38, height: 38, objectFit: 'contain', filter: 'drop-shadow(0 0 8px rgba(99,102,241,0.6))' }}
           />
           <span style={{ fontWeight: 800, fontSize: 17, letterSpacing: '-0.02em' }}>
@@ -69,8 +70,8 @@ export default function Navbar() {
         </div>
 
         {/* CTA */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <a href={CHROME_STORE_URL} className="btn-primary" style={{ padding: '9px 20px', fontSize: 13 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }} className="nav-actions">
+          <a href={CHROME_STORE_URL} className="btn-primary nav-cta" style={{ padding: '9px 20px', fontSize: 13 }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
             </svg>
@@ -115,9 +116,18 @@ export default function Navbar() {
       )}
 
       <style>{`
-        @media (max-width: 640px) {
+        .nav-cta { white-space: nowrap; }
+        @media (max-width: 767px) {
           .desktop-nav { display: none !important; }
-          .mobile-menu-btn { display: block !important; }
+          .mobile-menu-btn { display: block !important; margin-right: -5px; }
+        }
+        @media (max-width: 410px) {
+          .nav-actions { gap: 8px !important; }
+          .nav-cta { padding: 12px !important; }
+          .nav-cta svg { display: none; }
+        }
+        @media (max-width: 359px) {
+          .nav-logo { display: none; }
         }
       `}</style>
     </header>
