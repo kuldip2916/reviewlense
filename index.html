@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <script>
+      // Google Analytics records page addresses. Move a product link (/analyze/?url=...) out of the address
+      // before it starts: into the history entry, where React Router and Analyze.tsx read it.
+      {
+        const link = new URLSearchParams(location.search).get('url');
+        if (link) history.replaceState({ usr: { link } }, '', location.pathname);
+      }
+    </script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PW1HQ0FV5E"></script>
     <script>

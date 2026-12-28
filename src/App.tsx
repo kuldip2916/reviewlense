@@ -12,6 +12,7 @@ import BlogPost from './pages/BlogPost';
 import Welcome from './pages/Welcome';
 import Goodbye from './pages/Goodbye';
 import Stats from './pages/Stats';
+import Ratings from './pages/Ratings';
 import Analyze from './pages/Analyze';
 import ArticlePage from './pages/ArticlePage';
 import { GUIDES } from './content/guides';
@@ -54,6 +55,7 @@ export default function App() {
         <Route path="/welcome"  element={<Welcome />} />
         <Route path="/goodbye"  element={<Goodbye />} />
         <Route path="/stats"    element={<><SEO title="Stats | ReviewLens" description="Private usage dashboard." noindex /><Stats /></>} />
+        <Route path="/ratings"  element={<><SEO title="Ratings | ReviewLens" description="Private page." noindex /><Ratings /></>} />
         <Route
           path="/analyze"
           element={

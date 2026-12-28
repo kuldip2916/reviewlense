@@ -603,7 +603,8 @@ function RedditSection() {
 }
 
 /* Hero checker: paste a product link and get its grade without installing.
-   It hands the link to /analyze/, which checks a ?url= link as soon as it opens.
+   It hands the link to /analyze/ in the history entry, not in the address, because
+   Google Analytics records addresses. /analyze/ checks it as soon as it opens.
    A plain GET form underneath, so it also works before the page's script loads. */
 function HeroChecker() {
   const navigate = useNavigate();
@@ -612,7 +613,7 @@ function HeroChecker() {
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const link = url.trim();
-    if (link) navigate(`/analyze/?url=${encodeURIComponent(link)}`);
+    if (link) navigate('/analyze/', { state: { link } });
   };
 
   return (
@@ -1165,7 +1166,7 @@ export default function Home() {
           }}>
             <Lock size={18} style={{ flexShrink: 0 }} />
             <span style={{ fontSize: 13, color: '#94a3b8', lineHeight: 1.5 }}>
-              <strong style={{ color: '#e2e8f0' }}>Your shopping data stays in your browser.</strong> Scores, price history and analysis results are stored in <code style={{ background: 'rgba(99,102,241,0.12)', padding: '2px 6px', borderRadius: 4, fontSize: 11, color: '#a5b4fc' }}>chrome.storage.local</code>, a storage area managed by Chrome itself. Our server only receives search words for the Reddit and YouTube lookups, plus anonymous usage counts you can switch off. <Link to="/privacy/" style={{ color: '#a5b4fc' }}>Privacy policy</Link>
+              <strong style={{ color: '#e2e8f0' }}>Your shopping data stays in your browser.</strong> Scores, price history and analysis results are stored in <code style={{ background: 'rgba(99,102,241,0.12)', padding: '2px 6px', borderRadius: 4, fontSize: 11, color: '#a5b4fc' }}>chrome.storage.local</code>, a storage area managed by Chrome itself. Our servers only receive search words for the Reddit and YouTube lookups, plus anonymous usage counts and check results, which never say what the product was. You can switch those off. <Link to="/privacy/" style={{ color: '#a5b4fc' }}>Privacy policy</Link>
             </span>
           </div>
         </div>

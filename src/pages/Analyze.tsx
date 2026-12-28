@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AnalyzeHero } from '../components/analyze/AnalyzeHero';
 import { AnalyzeLoading } from '../components/analyze/AnalyzeLoading';
@@ -33,11 +34,9 @@ function detectPlatformFromUrl(url: string): Platform | null {
 }
 
 export default function Analyze() {
-  // BrowserRouter puts query string in window.location.search.
-  // (Pre-migration this read from window.location.hash because HashRouter
-  // packed everything into the fragment.)
-  const initialUrl =
-    typeof window === 'undefined' ? '' : new URLSearchParams(window.location.search).get('url') || '';
+  // The link to check on arrival: from the home page's form, or from a /analyze/?url=...
+  // address, which index.html moves into the history entry before Google Analytics starts.
+  const initialUrl: string = useLocation().state?.link ?? '';
 
   const [state, setState] = useState<State>({ kind: 'hero' });
 
@@ -68,7 +67,7 @@ export default function Analyze() {
     }
   }
 
-  // Auto-submit when ?url=... is present
+  // Check a link that came with the visit
   useEffect(() => {
     if (initialUrl && state.kind === 'hero') {
       analyze(initialUrl);
